@@ -40,6 +40,16 @@
     "getLabel": "Releases"
   },
   {
+    "slug": "espeak-ng-oxide",
+    "name": "espeak-ng-oxide",
+    "tagline": "Pure Rust port of eSpeak NG text-to-speech.",
+    "logo": "espeak-ng-oxide-logo.png",
+    "group": "speech-synthesis",
+    "docsComponent": "espeak-ng-oxide",
+    "getUrl": "https://github.com/ZirekHQ/espeak-ng-oxide/releases",
+    "getLabel": "Releases"
+  },
+  {
     "slug": "dengjen-tts-go",
     "name": "dengjen-tts-go",
     "tagline": "Go bindings for dengjen, with prebuilt binaries.",
