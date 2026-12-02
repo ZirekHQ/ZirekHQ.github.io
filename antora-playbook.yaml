@@ -55,6 +55,15 @@ content:
       branches:
         - main
       start_path: docs
+    - url: https://github.com/ZirekHQ/espeak-ng-oxide.git
+      tags:
+        - 'v*.*.*'
+        - '!v*-*'
+        - '!v0.1.*'
+        - '!v0.2.*'
+      branches:
+        - main
+      start_path: docs
     - url: https://github.com/ZirekHQ/nvda-addon-testkit.git
       tags:
         - 'v*.*.*'
