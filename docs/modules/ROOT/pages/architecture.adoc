@@ -40,17 +40,20 @@ C4Context
     Rel(apps, tts, "Native libraries")
     Rel(werger, tts, "gRPC, to hear a pronunciation")
     Rel(tts, edeng, "Kurmanji phonemes")
-    Rel(tts, espeak, "Other languages, espeak feature only")
+    Rel(tts, espeak, "Other languages and some voices, espeak feature only")
     Rel(tts, tashkeel, "Arabic diacritics, feature-gated")
     Rel(tts, sonic, "Speed and pitch")
     Rel(voice_models, voices, "Publishes Kurmanji voices")
+    Rel(nvda_addon, voices, "Downloads voices")
     Rel(tts, voices, "Loads ONNX voice models")
 ----
 
 Rules that the diagram does not show:
 
-* *Text reaches phonemes through one crate.* dengjen picks eDeng or eSpeak NG
-  in `dengjen-phonemizer`. New pronunciation rules and word lists go in eDeng.
+* *IPA comes through one crate.* dengjen picks eDeng or eSpeak NG in
+  `dengjen-phonemizer`. A voice can pin eSpeak NG. The Hebrew, Chinese and
+  Japanese model-specific phonemizers are called directly. New pronunciation
+  rules and word lists go in eDeng.
 * *eSpeak NG is on its way out.* dengjen uses the C library today.
   https://github.com/ZirekHQ/espeak-ng-oxide[espeak-ng-oxide], a Rust port, is
   set to replace it as a bridge, and then to retire one language at a time.
