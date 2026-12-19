@@ -51,3 +51,7 @@ entry for it in `antora-playbook.yaml` — see the existing `dengjen` and
 Deployment is automatic: pushing to `main` runs `workflows/deploy.yaml`, which
 builds the site with Antora and publishes it to GitHub Pages. There's no separate
 release/tagging step for this repo.
+
+## Org rules
+
+Every ZirekHQ repository follows the [org rules](https://github.com/ZirekHQ/.github/blob/main/AGENTS.md): nothing derived from eSpeak NG outside espeak-ng-oxide, pronunciation rules and word lists in eDeng, a named source and licence for every language data file, and one owning repository per feature. The [decision records](https://github.com/ZirekHQ/.github/blob/main/docs/decisions/README.md) explain why.
