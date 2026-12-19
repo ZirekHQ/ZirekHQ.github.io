@@ -57,7 +57,7 @@ Rules that the diagram does not show:
 * *eSpeak NG is on its way out.* dengjen uses the C library today.
   https://github.com/ZirekHQ/espeak-ng-oxide[espeak-ng-oxide], a Rust port, is
   set to replace it as a bridge, and then to retire one language at a time.
-  App Store builds leave eSpeak NG out.
+  App Store builds must leave eSpeak NG out.
 * *Nothing is derived from eSpeak NG* outside espeak-ng-oxide and the current
   Kurmanji data in eDeng's `edeng-kmr`.
 * *dengjen-nvda never talks to dengjen as a library.* The two are coupled only
