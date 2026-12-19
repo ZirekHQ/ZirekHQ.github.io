@@ -32,9 +32,8 @@ work:
   restoration for Arabic. Arabic is normally written without the short vowels a synthesizer
   needs, so they have to be inferred before anything can be spoken.
 
-Kurmanji phoneme support is contributed upstream to
-https://github.com/espeak-ng/espeak-ng[espeak-ng] rather than kept here, so it reaches every
-project that uses it.
+Kurmanji pronunciation rules and word lists live in
+https://github.com/ZirekHQ/eDeng[eDeng], the library that turns text into phonemes.
 
 == Help wanted
 
