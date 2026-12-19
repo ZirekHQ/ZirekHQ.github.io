@@ -1,45 +1,61 @@
 = Architecture
 
 This page shows how the ZirekHQ speech components relate to each other, as a
-https://c4model.com/[C4] System Context diagram. Each component's own docs
-break its internals down further (Container, Component, and a Code-level
-diagram) — see xref:dengjen:ROOT:architecture.adoc[dengjen],
+https://c4model.com/[C4] System Context diagram. The
+https://github.com/ZirekHQ/.github/blob/main/docs/architecture.md[org architecture page]
+says which repository owns each feature, and the
+https://github.com/ZirekHQ/.github/blob/main/docs/decisions/README.md[decision records]
+say why. Read both before you add a feature.
+
+Some components' own docs break their internals down further: see
+xref:dengjen:ROOT:architecture.adoc[dengjen],
 xref:dengjen-nvda:ROOT:architecture.adoc[dengjen-nvda],
-xref:piper-rs:ROOT:architecture.adoc[dengjen-piper-rs], and
-xref:dengjen-tashkeel:ROOT:architecture.adoc[dengjen-tashkeel].
+xref:dengjen-tashkeel:ROOT:architecture.adoc[dengjen-tashkeel] and
+https://github.com/ZirekHQ/eDeng/blob/main/docs/design.md[eDeng].
 
 [source,mermaid]
 ----
 C4Context
-    Person(user, "Screen reader user")
+    Person(user, "User", "Screen reader and speech app user")
 
     System_Boundary(zirekhq, "ZirekHQ") {
-        System(nvda_addon, "dengjen-nvda", "NVDA add-on (Python). Loaded in-process by NVDA as a synth driver.")
-        System(tts, "dengjen", "Rust neural speech engine: text to speech and speech recognition. Exposes CLI, C ABI, Python, and gRPC frontends.")
-        System(tashkeel, "dengjen-tashkeel", "Arabic diacritization (tashkeel/harakat). Rust core with C ABI, Python, and Java bindings.")
-        System(piper_rs, "dengjen-piper-rs", "Standalone Piper-format TTS inference crate. Not currently consumed by any other ZirekHQ component.")
+        System(nvda_addon, "dengjen-nvda", "NVDA add-on")
+        System(apps, "Platform apps", "dengjen-android, dengjen-apple, dengjen-windows")
+        System(tts, "dengjen", "Speech engine: text to speech and speech recognition")
+        System(edeng, "eDeng", "Turns text into phonemes")
+        System(tashkeel, "dengjen-tashkeel", "Arabic diacritization")
+        System(sonic, "libsonic-rs", "Speed and pitch")
+        System(voice_models, "voice-models", "Voice training and model cards")
+        System(werger, "dengjen-werger", "Kurmanji translation review")
     }
 
-    System_Ext(nvda, "NVDA", "Open-source Windows screen reader")
-    System_Ext(voices, "Voice model catalogue", "Piper / Kokoro / MeloTTS ONNX voices, e.g. huggingface.co/rhasspy/piper-voices")
+    System_Ext(nvda, "NVDA", "Windows screen reader")
+    System_Ext(espeak, "eSpeak NG", "Phonemes for languages eDeng lacks")
+    System_Ext(voices, "Voice catalogue", "ONNX voices on Hugging Face")
 
     Rel(user, nvda, "Uses")
+    Rel(user, apps, "Uses")
     Rel(nvda, nvda_addon, "Loads as a synthesizer driver")
-    Rel(nvda_addon, tts, "Synthesizes speech via gRPC, talking to a vendored dengjen-tts-grpc binary")
-    Rel(tts, tashkeel, "Optionally phonemizes Arabic input text (feature-gated, opt-in)")
-    Rel(nvda_addon, voices, "Downloads voices")
+    Rel(nvda_addon, tts, "gRPC, to a vendored dengjen-tts-grpc process")
+    Rel(apps, tts, "Native libraries")
+    Rel(werger, tts, "gRPC, to hear a pronunciation")
+    Rel(tts, edeng, "Kurmanji phonemes")
+    Rel(tts, espeak, "Other languages, espeak feature only")
+    Rel(tts, tashkeel, "Arabic diacritics, feature-gated")
+    Rel(tts, sonic, "Speed and pitch")
+    Rel(voice_models, voices, "Publishes Kurmanji voices")
     Rel(tts, voices, "Loads ONNX voice models")
-    Rel(piper_rs, voices, "Loads Piper ONNX voices")
 ----
 
-Two things worth calling out that aren't obvious from the individual repos:
+Rules that the diagram does not show:
 
-* *dengjen-nvda never talks to dengjen as a library.* It launches a
-  separately vendored `dengjen-tts-grpc` binary as its own OS process and
-  speaks to it over gRPC — the two are only coupled at the process boundary,
-  not the API boundary.
-* *dengjen-piper-rs and dengjen-tashkeel are not wired into dengjen's
-  default build.* dengjen-tashkeel is an optional, feature-gated dependency
-  of one of dengjen's TTS model crates; dengjen-piper-rs is a fully separate,
-  parallel implementation with no dependency relationship to dengjen in
-  either direction.
+* *Text reaches phonemes through one crate.* dengjen picks eDeng or eSpeak NG
+  in `dengjen-phonemizer`. New pronunciation rules and word lists go in eDeng.
+* *eSpeak NG is on its way out.* dengjen uses the C library today.
+  https://github.com/ZirekHQ/espeak-ng-oxide[espeak-ng-oxide], a Rust port, is
+  set to replace it as a bridge, and then to retire one language at a time.
+  App Store builds leave eSpeak NG out.
+* *Nothing is derived from eSpeak NG* outside espeak-ng-oxide and the current
+  Kurmanji data in eDeng's `edeng-kmr`.
+* *dengjen-nvda never talks to dengjen as a library.* The two are coupled only
+  at the process boundary, over gRPC.
