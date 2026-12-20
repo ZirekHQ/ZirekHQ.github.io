@@ -55,6 +55,13 @@ content:
       branches:
         - main
       start_path: docs
+    - url: https://github.com/ZirekHQ/eDeng.git
+      tags:
+        - 'v*.*.*'
+        - '!v*-*'
+      branches:
+        - main
+      start_path: docs
     - url: https://github.com/ZirekHQ/espeak-ng-oxide.git
       tags:
         - 'v*.*.*'

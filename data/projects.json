@@ -40,6 +40,16 @@
     "getLabel": "Releases"
   },
   {
+    "slug": "eDeng",
+    "name": "eDeng",
+    "tagline": "Text to phonemes for speech engines, with language rules in plain data files.",
+    "logo": "zirek-avatar.png",
+    "group": "speech-synthesis",
+    "docsComponent": "edeng",
+    "getUrl": "https://github.com/ZirekHQ/eDeng",
+    "getLabel": "Source"
+  },
+  {
     "slug": "espeak-ng-oxide",
     "name": "espeak-ng-oxide",
     "tagline": "Pure Rust port of eSpeak NG text-to-speech.",

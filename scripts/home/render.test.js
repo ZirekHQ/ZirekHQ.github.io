@@ -43,6 +43,14 @@ test('no Documentation link without a docs component or without built versions',
   assert.doesNotMatch(renderPage(model([project({ versions: [] })])), />Documentation</)
 })
 
+test('omits the Releases link for a project without releases', () => {
+  const getUrl = 'https://github.com/ZirekHQ/dengjen-nvda/releases'
+  const releasesLink = /dengjen-nvda\/releases">Releases</
+  assert.doesNotMatch(renderPage(model([project({ getUrl, getLabel: 'Releases', releases: [] })])), releasesLink)
+  assert.match(renderPage(model([project({ getUrl, getLabel: 'Releases' })])), releasesLink)
+  assert.match(renderPage(model([project({ getUrl, getLabel: 'Releases', releases: [], hasReleasePage: true })])), releasesLink)
+})
+
 test('escapes release notes in the feed', () => {
   const feed = [{ project: 'p', tag: 'v1.0.0', date: '2026-10-06T00:00:00Z', url: 'u', excerpt: '<script>alert(1)</script>' }]
   const html = renderPage(model([project()], feed))
@@ -75,9 +83,9 @@ test('every image has an alt attribute', () => {
   assert.doesNotMatch(renderPage(model(configured)), /<img(?![^>]*\balt=)/)
 })
 
-test('renders the nine configured projects and never nvdaku', () => {
+test('renders the ten configured projects and never nvdaku', () => {
   const html = renderPage(model(configured))
-  assert.equal(configured.length, 9)
+  assert.equal(configured.length, 10)
   configured.forEach((p) => assert.ok(html.includes(`id="${p.slug}"`), p.slug))
   assert.doesNotMatch(html, /nvdaku/i)
 })
