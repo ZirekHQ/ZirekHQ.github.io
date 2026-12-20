@@ -37,9 +37,13 @@ const metaLine = (project) =>
 const versionLinks = (project) =>
   project.versions.map((v) => link(docsUrl(project, v), v)).join(' ')
 
+const hasGetLink = (project) =>
+  project.getUrl !== repoUrl(project) &&
+  !(project.getUrl === `${repoUrl(project)}/releases` && project.releases.length === 0)
+
 const projectLinks = (project) =>
   [
-    project.getUrl === repoUrl(project) ? '' : link(project.getUrl, project.getLabel),
+    hasGetLink(project) ? link(project.getUrl, project.getLabel) : '',
     hasDocs(project) ? link(docsUrl(project, docsVersion(project)), 'Documentation') : '',
     link(repoUrl(project), 'Source'),
     link(`${repoUrl(project)}/issues`, `Issues (${project.openIssues ?? 0})`),

@@ -94,7 +94,7 @@ Every add-on and engine here has one maintainer, which is one too few. If you wa
 
 == Write documentation
 
-This site starts from the repositories' READMEs. Tutorials, troubleshooting guides and architecture notes are all missing. The site's build setup is described in https://github.com/ZirekHQ/ZirekHQ.github.io/blob/main/.github/CONTRIBUTING.md[its CONTRIBUTING.md].
+Tutorials and troubleshooting guides are still missing for most projects. The site's build setup is described in https://github.com/ZirekHQ/ZirekHQ.github.io/blob/main/.github/CONTRIBUTING.md[its CONTRIBUTING.md].
 
 '''
 

@@ -41,7 +41,7 @@ Ask in https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[GitHub Discussio
 Read the https://github.com/ZirekHQ/.github/blob/main/CONTRIBUTING.md[contribution guide] and the repository's own `CONTRIBUTING.md`. Before your first pull request is merged, you agree to the https://github.com/ZirekHQ/dengjen/blob/main/CLA.md[Contributor License Agreement] by posting this sentence, from the end of the agreement, as a comment on the pull request:
 
 ____
-I have read the Zirek Individual Contributor License Agreement, version 1.0, and I agree to it.
+I have read the Zirek Individual Contributor License Agreement, version 2.0, and I agree to it.
 ____
 
 In the dengjen repository a CLA check also comments on your pull request with this sentence and records your agreement, so you only post it once there. xref:get-involved.adoc#write-code[Get involved: Write code] lists where help is needed.
@@ -81,7 +81,7 @@ https://github.com/ZirekHQ/.github/blob/main/CONTRIBUTING.md[Rêbera beşdariyê
 
 [.lang-en]
 ____
-I have read the Zirek Individual Contributor License Agreement, version 1.0, and I agree to it.
+I have read the Zirek Individual Contributor License Agreement, version 2.0, and I agree to it.
 ____
 
 Di depoya dengjen de kontrola CLA jî vê hevokê di şîroveyekê de dide te û qebûlkirina te tomar dike, ji ber vê yekê li wir tu tenê carekê dinivîsî.

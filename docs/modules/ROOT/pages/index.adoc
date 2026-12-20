@@ -55,8 +55,7 @@ On the synthesis and add-on side:
 
 And for this documentation site:
 
-* *Writers* to expand the docs beyond the current README-derived starting point — tutorials,
-  troubleshooting guides, and architecture notes are all still missing.
+* *Writers* for tutorials and troubleshooting guides, which most projects still lack.
 
 xref:get-involved.adoc[Get involved] has the details for each. Open an issue on the relevant
 repository — for anything that sounds wrong, include the exact text and what it should sound
