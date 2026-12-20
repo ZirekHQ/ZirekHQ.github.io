@@ -1,0 +1,63 @@
+title: "Volunteer: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for offering to help. Read the guide first:
+        [Help with your language](https://github.com/ZirekHQ/eDeng/blob/main/docs/modules/ROOT/pages/volunteer.adoc).
+        Put your language in the title, for example "Volunteer: Turkish". A maintainer replies within 7 days.
+
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Turkish
+    validations:
+      required: true
+
+  - type: input
+    id: region
+    attributes:
+      label: Region or dialect you speak
+      placeholder: Istanbul
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: tasks
+    attributes:
+      label: Tasks you would like
+      description: The guide describes each task. Pick any.
+      options:
+        - label: Spelling
+        - label: Sources
+        - label: Sounds
+        - label: Numbers, dates and times
+        - label: Hard words
+        - label: Word questions when they are ready
+
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      description: How the language pack's NOTICE file and the release notes name you.
+      options:
+        - By my GitHub name
+        - By a pseudonym I give below
+        - Not at all
+    validations:
+      required: true
+
+  - type: input
+    id: pseudonym
+    attributes:
+      label: Pseudonym
+      description: Only if you chose a pseudonym above.
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I release my answers under CC0 1.0 (public domain), as the guide's data terms describe.
+          required: true

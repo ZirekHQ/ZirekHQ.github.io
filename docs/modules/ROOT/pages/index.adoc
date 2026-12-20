@@ -42,6 +42,7 @@ gap needs native speakers rather than programmers:
 
 * *Translators* for the NVDA add-ons' interface and documentation.
 * *Voice recordings* for text-to-speech training.
+* *Pronunciation rules*: how the words of your language are said, written down for eDeng.
 
 Speakers of any language are welcome, Kurdish or not; the work started with Kurmanji, but it
 is not limited to it.
