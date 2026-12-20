@@ -66,7 +66,11 @@ const fetchRepo = async (fetchFn, slug, token) => {
     getOptional(fetchFn, `${base}/releases/latest`, token),
   ])
   const stableLatest = latest && isPublished(latest) ? latest : undefined
-  return { ...repoFields(repo), releases: withLatestFirst(stableLatest, list.filter(isPublished)).slice(0, RELEASES_KEPT).map(toRelease) }
+  return {
+    ...repoFields(repo),
+    hasReleasePage: list.some((r) => !r.draft),
+    releases: withLatestFirst(stableLatest, list.filter(isPublished)).slice(0, RELEASES_KEPT).map(toRelease),
+  }
 }
 
 module.exports = { fetchRepo }

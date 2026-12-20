@@ -39,7 +39,7 @@ const versionLinks = (project) =>
 
 const hasGetLink = (project) =>
   project.getUrl !== repoUrl(project) &&
-  !(project.getUrl === `${repoUrl(project)}/releases` && project.releases.length === 0)
+  !(project.getUrl === `${repoUrl(project)}/releases` && project.releases.length === 0 && !project.hasReleasePage)
 
 const projectLinks = (project) =>
   [

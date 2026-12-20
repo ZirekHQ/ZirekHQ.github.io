@@ -26,6 +26,12 @@ test('maps the archived flag and defaults it to false', async () => {
   assert.equal((await fetchRepo(withRepo(repo), 'x')).archived, false)
 })
 
+test('a prerelease gives a release page and a draft does not', async () => {
+  const flagFor = async (extra) => (await fetchRepo(route({ list: [rel('v1.0.0', extra)] }), 'x')).hasReleasePage
+  assert.equal(await flagFor({ prerelease: true }), true)
+  assert.equal(await flagFor({ draft: true }), false)
+})
+
 test('repo without releases yields an empty list', async () => {
   assert.deepEqual((await fetchRepo(route(), 'x')).releases, [])
 })

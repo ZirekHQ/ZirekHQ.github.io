@@ -48,6 +48,7 @@ test('omits the Releases link for a project without releases', () => {
   const releasesLink = /dengjen-nvda\/releases">Releases</
   assert.doesNotMatch(renderPage(model([project({ getUrl, getLabel: 'Releases', releases: [] })])), releasesLink)
   assert.match(renderPage(model([project({ getUrl, getLabel: 'Releases' })])), releasesLink)
+  assert.match(renderPage(model([project({ getUrl, getLabel: 'Releases', releases: [], hasReleasePage: true })])), releasesLink)
 })
 
 test('escapes release notes in the feed', () => {
