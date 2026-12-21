@@ -71,6 +71,14 @@ Anyone who speaks the language natively can volunteer. The full guide, with the 
 
 '''
 
+== Help with your language's pronunciation
+
+A screen reader can only read a language well if it knows how its words are said: how letters sound, where stress falls, how numbers are read and which words break the rules. These rules live in https://github.com/ZirekHQ/eDeng[eDeng]. Native speakers write them down; no coding or phonetics is needed.
+
+The guide, with the data terms, the tasks and filled examples, is https://github.com/ZirekHQ/eDeng/blob/main/docs/modules/ROOT/pages/volunteer.adoc[Help with your language] in the eDeng repository. Read it, then sign up in https://github.com/ZirekHQ/ZirekHQ.github.io/discussions/new?category=language-volunteers[Language volunteers]. A maintainer replies within 7 days.
+
+'''
+
 == Test
 
 Windows testers are needed for dengjen-nvda, especially against current NVDA releases. Install the latest release, use it with your own NVDA setup, and report problems in the https://github.com/ZirekHQ/dengjen-nvda/issues[dengjen-nvda issues]. Include your NVDA and Windows versions.
