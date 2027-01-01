@@ -20,15 +20,15 @@ Use the 64-bit installer in the https://github.com/ZirekHQ/dengjen/releases[deng
 You build it yourself. https://github.com/ZirekHQ/dengjen/blob/main/crates/frontends/speechd/README.md[Speech Dispatcher module]
 
 |macOS
-|*In development.* Works with VoiceOver and Spoken Content. +
+|*In development.* Will work with VoiceOver and Spoken Content. +
 No release yet. https://github.com/ZirekHQ/dengjen-apple[Follow dengjen-apple]
 
 |Android
-|*In development.* Works with TalkBack, Select to Speak and apps that use the system voice. +
+|*In development.* Will work with TalkBack, Select to Speak and apps that use the system voice. +
 No release yet. https://github.com/ZirekHQ/dengjen-android[Follow dengjen-android]
 
 |iPhone and iPad
-|*Planned.* Works with VoiceOver. +
+|*Planned.* Will work with VoiceOver. +
 Nothing to install yet.
 |===
 
