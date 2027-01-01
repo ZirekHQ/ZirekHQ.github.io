@@ -63,6 +63,10 @@ Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.ado
 
 The build writes RSS feeds with the full text of each post: `/blog/feed.xml` for all posts, and `/blog/en/feed.xml` and `/blog/ku/feed.xml` for one language. `/releases.xml` lists new releases. While every post is a draft, the site shows no blog.
 
+## Visit counter
+
+The landing page and the blog load [GoatCounter](https://www.goatcounter.com), which sets no cookies; the docs pages are not counted. `scripts/home/render.js` holds the endpoint and the pinned script with its integrity hash. Change the script version and the hash together.
+
 ## Search engines
 
 Antora writes a sitemap for the docs. `scripts/seo.js` adds the landing page and the published blog posts, and names the sitemap in `robots.txt`. To verify the site in Google Search Console, put the `google….html` file it gives you in `home/`, which is copied to the site root.
