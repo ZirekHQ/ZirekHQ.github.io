@@ -1,0 +1,28 @@
+= Accessibility
+:description: How this site is made to work with screen readers and keyboards, and how to tell us when it doesn't.
+
+Many people who read this site use a screen reader. If something here doesn't work for you, that is a bug, and we want to hear about it.
+
+[#report]
+== Report a problem
+
+Write in https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[Discussions], in Kurmanji or English. It helps to know:
+
+* the address of the page
+* your screen reader and browser
+* what you expected, and what happened
+
+[#what-we-do]
+== What we do
+
+* Kurmanji passages inside pages are marked as Kurmanji, so a screen reader that can switch voices can read them with a Kurmanji voice.
+* The home page starts with a link that skips to the main content.
+* Automated tests check the contrast of the home page's text and controls.
+
+[#limits]
+== What we know is missing
+
+* Most pages are only in English.
+* Some menu labels and page titles contain Kurmanji words that aren't marked, so an English voice reads them.
+* The documentation search is set up for English, so it may miss Kurmanji words.
+* To write in Discussions you need a GitHub account.

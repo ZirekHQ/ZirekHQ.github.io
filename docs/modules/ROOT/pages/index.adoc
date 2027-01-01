@@ -5,6 +5,8 @@ Software that reads and speaks the languages large vendors don't get around to.
 Two strands, and they meet: screen-reader support for under-served languages, and the local
 neural speech synthesis that makes a screen reader usable in the first place.
 
+xref:voices.adoc[Hear the Kurmanji voices], or see xref:platforms.adoc[what works on your device].
+
 == Screen readers
 
 * *https://github.com/ZirekHQ/dengjen-nvda[dengjen-nvda]* — NVDA add-on for fast, fully local
