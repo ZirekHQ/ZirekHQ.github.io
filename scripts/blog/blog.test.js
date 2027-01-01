@@ -95,8 +95,13 @@ test('the blog feed leaves links in code samples as written', () => {
 
 test('the releases feed escapes release notes', () => {
   const xml = releasesFeed([{ project: 'p', tag: 'v1.0.0', date: '2026-10-06T00:00:00Z', url: 'https://example.test/?a&b', excerpt: '<b>' }])
-  assert.match(xml, /&lt;b&gt;/)
+  assert.match(xml, /<description>&amp;lt;b&amp;gt;<\/description>/)
   assert.match(xml, /\?a&amp;b/)
+})
+
+test('named character references in a title become their characters', () => {
+  const p = parsePost('a.en.adoc', source().replace("It's a <test> & more", 'Werger &copy; &mdash; news'))
+  assert.equal(p.title, 'Werger © — news')
 })
 
 test('the landing page links the blog only when it has posts, and always links Discussions', () => {

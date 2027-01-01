@@ -20,7 +20,7 @@ const content = (html) => (html ? `<content:encoded>${cdata(html)}</content:enco
 const item = ({ title, link, date, description, html, author, lang }) => `
 <item><title>${esc(title)}</title><link>${esc(link)}</link><guid isPermaLink="true">${esc(link)}</guid>
 <pubDate>${rfc822(date)}</pubDate>${element('dc:creator', author)}${element('dc:language', lang)}
-<description>${esc(description)}</description>${content(html)}</item>`
+<description>${esc(esc(description))}</description>${content(html)}</item>`
 
 const channel = ({ title, link, self, description, lang, items }) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
