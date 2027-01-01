@@ -1,0 +1,63 @@
+= Too many platforms, too few translators
+:author: Ali Ustek
+:date: 2026-12-31
+:description: Why I'm building Dengjen Werger, one place to translate software into Kurmanji.
+:draft:
+
+For a while, the Kurmanji translation of NVDA, the free screen reader for Windows, ran through my inbox.
+
+I was the contact for three or four Kurdish translators. NVDA kept its text in one big translation file. I would download it, split it into pieces and send each person a piece. When the pieces came back, I joined them into one file again and sent it to NVDA. Then the text changed, and we started over.
+
+Finding even those three or four people had been hard. I didn't want to waste their time on files.
+
+== Moving NVDA's translation online
+
+On 30 June 2018 I wrote to the NVDA translators' list and https://groups.io/g/nvda-translations/topic/22906025[suggested moving to an online platform]. Translators would only need a web browser. They wouldn't have to be technical. They could reuse earlier translations and check each other's work.
+
+Not everyone agreed. Some worried about the cost, some about whether a website would work well with a screen reader, and some preferred working offline. Those were fair concerns, and nothing changed.
+
+Things weren't moving fast enough for me, so a month later I stopped waiting and set up https://translations.launchpad.net/nvdaku[a Kurdish NVDA project] myself on Launchpad, the service Canonical runs. I wanted to gather everyone's translations in one place and build a Kurmanji translation memory from them, so that work done once could be used again.
+
+NVDA didn't use Launchpad, so I still had to move the files between the two by hand. That was manageable for the program itself. Once we started on the user guide, the problems piled up.
+
+In May 2020 I went back to the same thread, asked again and offered to help with the technical work.
+
+In December 2023, more than five years after that first message, NVDA's translation moved to Crowdin. For me that was a big win. A translator can now create an account and start, with no files to pass around. The older translations are there too, so nobody has to begin from nothing.
+
+== The next problem
+
+NVDA isn't the only software that needs Kurmanji. I was also part of a group translating Ubuntu. KDE, GNOME and Firefox need translators as well, and they don't all use the same platform.
+
+So you find one of the few people willing to help, and then you ask them to open an account here, another one there, and learn how each site works. A big language can absorb that. Kurmanji can't. We lose people before they translate a single line.
+
+The work gets scattered too. Someone translates a phrase for one project, and someone else translates it again for another, perhaps differently.
+
+== One place to translate
+
+That's where https://github.com/ZirekHQ/dengjen-werger[[.lang-ku]#Dengjen Werger#] comes from. [.lang-ku]#_Werger_# means translation. [.lang-ku]#_Dengjen_# is the name of our speech engine, and to me it means a virtuoso of sound.
+
+In a way, I'd already tried this once. The Launchpad project was one shared memory for one program, held together by hand. [.lang-ku]#Werger# is the same idea for every program, with the moving done automatically.
+
+The idea is simple:
+
+. [.lang-ku]#Werger# collects the text that needs translating from many projects.
+. Volunteers translate it in one place, with one account.
+. At least one other person checks and approves each translation.
+. [.lang-ku]#Werger# sends the approved translation back to the project it came from.
+
+Every approved translation also goes into a shared Kurmanji translation memory. When a similar phrase turns up in another project, the earlier translation can be suggested. The more we translate, the less there is to do twice.
+
+There's one more thing I want to fix. People offer to help, do a little, and drift away. So [.lang-ku]#Werger# lets you choose how much time you can give, and reminds you if you fall behind.
+
+== Where it is today
+
+[.lang-ku]#Werger# isn't open to volunteers yet. I'm starting with Crowdin, because that's where NVDA is, and the code that reads from it and writes back to it is working. Launchpad, GNOME, KDE and Mozilla come later, and each depends on whether that platform accepts translations sent this way.
+
+Nothing in the design is tied to Kurmanji. If it works for us, it could work for any language with more software to translate than people to translate it.
+
+== If you speak Kurmanji
+
+You can help before [.lang-ku]#Werger# is ready:
+
+* *Translate NVDA* on https://crowdin.com/project/nvda[Crowdin]. Blind Kurdish speakers will use what you write.
+* *Tell me what would make you stay.* If you've volunteered as a translator and stopped, I'd like to know why. Write to us in https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[discussions].
