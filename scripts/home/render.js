@@ -128,8 +128,12 @@ const HOME_PAGE = {
 
 const alternateLink = ({ lang, path }) => `<link rel="alternate" hreflang="${esc(lang)}" href="${SITE}${esc(path)}">`
 
+const ESCAPED_LT = String.raw`\u003c`
+
 // Escaping `<` keeps text such as "</script>" from ending the element.
-const structuredData = (data) => (data ? `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', String.raw`\u003c`)}</script>` : '')
+const scriptSafeJson = (data) => JSON.stringify(data).replaceAll('<', ESCAPED_LT)
+
+const structuredData = (data) => (data ? `<script type="application/ld+json">${scriptSafeJson(data)}</script>` : '')
 
 const head = ({ title, description, path, feeds = [], type = 'website', alternates = [], data }) => `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
