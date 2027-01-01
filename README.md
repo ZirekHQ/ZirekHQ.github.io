@@ -42,3 +42,27 @@ If this repository saves you time and effort, please consider supporting it!
 ## Landing page
 
 `npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
+
+## Blog
+
+Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.adoc`. A translation has the same slug, and the two pages link to each other. The page address is `/blog/<lang>/<slug>/`.
+
+```
+= Title
+:author: Name
+:date: 2026-12-31
+:description: One sentence for the blog page, search results and feeds.
+:discussion: https://github.com/ZirekHQ/ZirekHQ.github.io/discussions/123
+:draft:
+```
+
+- A post with `:draft:` is left out of the site and the feeds. Remove that line, and set the date, to publish it. This repository is public, so anyone can read a draft here.
+- `:discussion:` is optional. It is where "Reply to this post" leads; without it the link opens Discussions.
+- Mark Kurmanji words in an English post with `[.lang-ku]#word#`, so screen readers pronounce them as Kurmanji.
+- To preview drafts, run `BLOG_DRAFTS=1 npm run build:home`, `BLOG_DRAFTS=1 npm run build:blog` and `npm run serve`.
+
+The build writes RSS feeds with the full text of each post: `/blog/feed.xml` for all posts, and `/blog/en/feed.xml` and `/blog/ku/feed.xml` for one language. `/releases.xml` lists new releases. While every post is a draft, the site shows no blog.
+
+## Search engines
+
+Antora writes a sitemap for the docs. `scripts/seo.js` adds the landing page and the published blog posts, and names the sitemap in `robots.txt`. To verify the site in Google Search Console, put the `google….html` file it gives you in `home/`, which is copied to the site root.

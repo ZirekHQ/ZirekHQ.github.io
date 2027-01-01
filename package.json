@@ -3,16 +3,20 @@
   "version": "1.0.0",
   "description": "Aggregated documentation site for the ZirekHQ organization (Antora)",
   "scripts": {
-    "build": "antora --fetch antora-playbook.yaml && npm run build:home && npm run build:redirects",
+    "build": "antora --fetch antora-playbook.yaml && npm run build:home && npm run build:blog && npm run build:seo && npm run build:redirects",
     "build:home": "node scripts/build-home.js",
+    "build:seo": "node scripts/seo.js",
     "build:redirects": "node scripts/redirects.js",
     "serve": "serve build/site",
-    "test": "node --test \"scripts/**/*.test.js\""
+    "test": "node --test \"scripts/**/*.test.js\"",
+    "build:blog": "node scripts/build-blog.js"
   },
   "devDependencies": {
     "@antora/lunr-extension": "^1.0.0-alpha.10",
+    "@asciidoctor/core": "^2.2.9",
     "@asciidoctor/tabs": "^1.0.0-beta.6",
     "antora": "^3.1.10",
+    "entities": "^4.5.0",
     "serve": "^14.2.4"
   }
 }

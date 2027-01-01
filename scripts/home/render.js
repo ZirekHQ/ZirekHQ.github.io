@@ -73,12 +73,15 @@ const feedItem = (item) => `
 <li><strong>${esc(item.project)} ${esc(item.tag)}</strong> <time datetime="${esc(item.date)}">${esc(dateOf(item.date))}</time>
   <p>${esc(item.excerpt)}</p><a href="${esc(item.url)}">Release notes</a></li>`
 
+const RELEASES_FEED = { title: 'ZirekHQ releases', href: '/releases.xml' }
+
 const feedList = (feed) =>
   feed.length === 0 ? '<p>No releases yet.</p>' : `<ul class="feed">${feed.map(feedItem).join('')}</ul>`
 
 const releasesSection = (feed) => `
 <section id="releases" aria-labelledby="releases-title"><h2 id="releases-title">Latest releases</h2>
-${feedList(feed)}</section>`
+${feedList(feed)}
+<p>${link(RELEASES_FEED.href, 'Subscribe to releases (RSS)')}</p></section>`
 
 const helpSection = () => `
 <section id="help-wanted" aria-labelledby="help-title"><h2 id="help-title">Help wanted</h2>
@@ -95,7 +98,10 @@ const supportSection = () => `
 <section id="support" aria-labelledby="support-title"><h2 id="support-title">Support the work</h2>
 <p>Contributions go through ${link('https://opencollective.com/zirek', 'Open Collective')}.</p></section>`
 
+const DISCUSSIONS = ['Ask a question or report a word', `${ORG}/ZirekHQ.github.io/discussions`]
+
 const COMMUNITY = [
+  DISCUSSIONS,
   ['Contribute', `${ORG_BLOB}/CONTRIBUTING.md`],
   ['Security policy', `${ORG_BLOB}/SECURITY.md`],
   ['Code of conduct', `${ORG_BLOB}/CODE_OF_CONDUCT.md`],
@@ -109,23 +115,45 @@ const linkList = (links) => `<ul class="links">${links.map(linkItem).join('')}</
 const communitySection = () =>
   `<section id="community" aria-labelledby="community-title"><h2 id="community-title">Community</h2>${linkList(COMMUNITY)}</section>`
 
-const head = () => `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZirekHQ</title><meta name="description" content="${esc(DESCRIPTION)}">
-<link rel="canonical" href="${SITE}/">
-<meta property="og:title" content="ZirekHQ"><meta property="og:description" content="${esc(DESCRIPTION)}">
+const feedLink = ({ title, href }) => `<link rel="alternate" type="application/rss+xml" title="${esc(title)}" href="${esc(href)}">`
+
+const ORGANIZATION = { '@type': 'Organization', name: 'ZirekHQ', alternateName: 'Zirek', url: `${SITE}/`, logo: `${SITE}/assets/zirek-avatar.png`, sameAs: [ORG, 'https://opencollective.com/zirek'] }
+
+const HOME_PAGE = {
+  title: 'ZirekHQ: speech and screen-reader software for under-served languages',
+  description: 'Free, open-source text-to-speech voices and screen-reader tools for under-served languages, starting with Kurmanji Kurdish.',
+  path: '/',
+  data: { '@context': 'https://schema.org', ...ORGANIZATION, description: DESCRIPTION },
+}
+
+const alternateLink = ({ lang, path }) => `<link rel="alternate" hreflang="${esc(lang)}" href="${SITE}${esc(path)}">`
+
+const ESCAPED_LT = String.raw`\u003c`
+
+// Escaping `<` keeps text such as "</script>" from ending the element.
+const scriptSafeJson = (data) => JSON.stringify(data).replaceAll('<', ESCAPED_LT)
+
+const structuredData = (data) => (data ? `<script type="application/ld+json">${scriptSafeJson(data)}</script>` : '')
+
+const head = ({ title, description, path, feeds = [], type = 'website', alternates = [], data }) => `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${esc(path)}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="${esc(type)}"><meta property="og:url" content="${SITE}${esc(path)}"><meta property="og:site_name" content="ZirekHQ">
 <meta property="og:image" content="${SITE}/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="/assets/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/home.css"></head>`
+<link rel="stylesheet" href="/assets/home.css">${feeds.map(feedLink).join('')}${alternates.map(alternateLink).join('')}${structuredData(data)}</head>`
 
-const nav = () => `<nav aria-label="Primary"><a href="#projects">Projects</a><a href="/home/">Docs</a><a href="#releases">Releases</a><a href="#help-wanted">Help wanted</a><a href="#support">Support</a><a href="${ORG}">GitHub</a></nav>`
+// `base` is '' on the landing page and '/' elsewhere, so section links work from every page.
+const nav = ({ base, hasBlog }) => `<nav aria-label="Primary"><a href="${base}#projects">Projects</a><a href="/home/">Docs</a>${hasBlog ? '<a href="/blog/">Blog</a>' : ''}<a href="${base}#releases">Releases</a><a href="${base}#help-wanted">Help wanted</a><a href="${base}#support">Support</a><a href="${ORG}">GitHub</a></nav>`
 
-const header = () => `
-<header class="site-header"><a class="brand" href="/"><img src="/assets/zirek-avatar.png" alt="" width="32" height="32"><span>ZirekHQ</span></a>
-${nav()}<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>◐</button></header>`
+const header = (navigation) => `
+<header class="site-header"${navigation.shellLang}><a class="brand" href="/"><img src="/assets/zirek-avatar.png" alt="" width="32" height="32"><span>ZirekHQ</span></a>
+${nav(navigation)}<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>◐</button></header>`
 
-const footer = (year) => `<footer class="site-footer"><p>Copyright © ${esc(year)} ZirekHQ. Released under open-source licenses.</p>
-${linkList([['GitHub', ORG], ...COMMUNITY.slice(1)])}</footer>`
+const footer = (year, shellLang) => `<footer class="site-footer"${shellLang}><p>Copyright © ${esc(year)} ZirekHQ. Released under open-source licenses.</p>
+${linkList([['GitHub', ORG], ...COMMUNITY.filter(([title]) => title !== 'Contribute')])}</footer>`
 
 const hero = () => `
 <section id="hero" aria-labelledby="hero-title"><h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
@@ -134,8 +162,21 @@ const hero = () => `
 const mainContent = ({ projects, feed }) =>
   `<main id="main" tabindex="-1">${hero()}${projectsSection(projects)}${releasesSection(feed)}${helpSection()}${supportSection()}${communitySection()}</main>`
 
-const renderPage = (model) => `<!doctype html>
-<html lang="en">${head()}
-<body><a class="skip-link" href="#main">Skip to main content</a>${header()}${mainContent(model)}${footer(model.year)}<script src="/assets/home.js" defer></script></body></html>`
+const renderShell = ({ page, main, year, lang = 'en', base = '/', hasBlog = false }) => {
+  // The header and footer are in English on every page.
+  const shellLang = lang === 'en' ? '' : ' lang="en"'
+  return `<!doctype html>
+<html lang="${esc(lang)}">${head(page)}
+<body><a class="skip-link" href="#main"${shellLang}>Skip to main content</a>${header({ base, hasBlog, shellLang })}${main}${footer(year, shellLang)}<script src="/assets/home.js" defer></script></body></html>`
+}
 
-module.exports = { renderPage, esc }
+const renderPage = (model) =>
+  renderShell({
+    page: { ...HOME_PAGE, feeds: [RELEASES_FEED, ...(model.blogFeeds ?? [])] },
+    main: mainContent(model),
+    year: model.year,
+    base: '',
+    hasBlog: model.hasBlog,
+  })
+
+module.exports = { renderPage, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL: DISCUSSIONS[1] }
