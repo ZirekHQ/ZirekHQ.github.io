@@ -9,7 +9,7 @@ const route = ({ list = [], latest = notFound } = {}) => async (url) => {
   if (url.endsWith('/releases/latest')) return latest
   return url.includes('/releases') ? ok(list) : ok(repo)
 }
-const rel = (tag, extra = {}) => ({ tag_name: tag, published_at: '2026-10-06T00:00:00Z', html_url: `u/${tag}`, body: '## Notes\n**fix** thing', draft: false, prerelease: false, ...extra })
+const rel = (tag, extra = {}) => ({ tag_name: tag, published_at: '2026-10-06T00:00:00Z', html_url: `u/${tag}`, draft: false, prerelease: false, ...extra })
 
 test('maps repo fields and skips drafts and prereleases', async () => {
   const fetchFn = route({ list: [rel('v2.0.0', { draft: true }), rel('v1.1.0', { prerelease: true }), rel('v1.0.0')] })
@@ -17,7 +17,6 @@ test('maps repo fields and skips drafts and prereleases', async () => {
   assert.equal(data.stars, 15)
   assert.equal(data.license, 'Apache-2.0')
   assert.deepEqual(data.releases.map((r) => r.tag), ['v1.0.0'])
-  assert.equal(data.releases[0].excerpt, 'Notes fix thing')
 })
 
 test('maps the archived flag and defaults it to false', async () => {
@@ -54,23 +53,6 @@ test('maps null description and language to undefined', async () => {
   const data = await fetchRepo(fetchFn, 'x')
   assert.equal(data.description, undefined)
   assert.equal(data.language, undefined)
-})
-
-const excerptOf = async (body) => {
-  const fetchFn = route({ list: [rel('v1.0.0', { body })] })
-  return (await fetchRepo(fetchFn, 'x')).releases[0].excerpt
-}
-
-test('excerpt replaces markdown links with their text', async () => {
-  assert.equal(await excerptOf('fix [abc1234](https://x.test/c/abc1234) thing'), 'fix abc1234 thing')
-})
-
-test('excerpt drops bare URLs', async () => {
-  assert.equal(await excerptOf('see https://x.test/long/path?a=1 now'), 'see now')
-})
-
-test('excerpt stays linear on unclosed brackets', async () => {
-  assert.ok((await excerptOf('['.repeat(100000))).length <= 200)
 })
 
 test('a backport listed first does not become the latest release', async () => {

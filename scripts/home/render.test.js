@@ -9,7 +9,7 @@ const { renderPage } = require('./render')
 const project = (over = {}) => ({
   slug: 'dengjen-nvda', name: 'dengjen-nvda', tagline: 'tag', logo: 'dengjen-nvda-logo.png', group: 'screen-readers',
   docsComponent: 'dengjen-nvda', getUrl: 'https://example.test/get', getLabel: 'Download the add-on',
-  releases: [{ tag: 'v4.1.0', date: '2026-10-01T00:00:00Z', url: 'u', excerpt: 'e' }], versions: ['next', '4.x'],
+  releases: [{ tag: 'v4.1.0', date: '2026-10-01T00:00:00Z', url: 'u' }], versions: ['next', '4.x'],
   language: 'Python', license: 'GPL-2.0', stars: 3, openIssues: 2, ...over,
 })
 const model = (projects, feed = []) => ({ projects, feed, year: 2026 })
@@ -51,11 +51,14 @@ test('omits the Releases link for a project without releases', () => {
   assert.match(renderPage(model([project({ getUrl, getLabel: 'Releases', releases: [], hasReleasePage: true })])), releasesLink)
 })
 
-test('escapes release notes in the feed', () => {
-  const feed = [{ project: 'p', tag: 'v1.0.0', date: '2026-10-06T00:00:00Z', url: 'u', excerpt: '<script>alert(1)</script>' }]
+test('each release is one link named after its project and version', () => {
+  const feed = [{ project: 'p', tag: '<v1.0.0>', date: '2026-10-06T00:00:00Z', url: 'https://example.test/r' }]
   const html = renderPage(model([project()], feed))
-  assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/)
-  assert.match(html, /&lt;script&gt;/)
+  assert.match(html, /<li><a href="https:\/\/example\.test\/r">p &lt;v1\.0\.0&gt;<\/a> <time datetime="2026-10-06T00:00:00Z">2026-10-06<\/time><\/li>/)
+})
+
+test('the first button leads to the voices', () => {
+  assert.match(renderPage(model([project()])), /<p class="actions"><a class="button" href="\/home\/voices\.html">Hear the voices<\/a>/)
 })
 
 test('has a skip link, one main landmark and exactly one h1', () => {

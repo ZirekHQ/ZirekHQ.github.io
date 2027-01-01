@@ -69,9 +69,10 @@ const groupSection = ([key, title], projects) => {
 const projectsSection = (projects) =>
   `<section id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2>${GROUPS.map((g) => groupSection(g, projects)).join('')}</section>`
 
+const releaseName = (item) => `${item.project} ${item.tag}`
+
 const feedItem = (item) => `
-<li><strong>${esc(item.project)} ${esc(item.tag)}</strong> <time datetime="${esc(item.date)}">${esc(dateOf(item.date))}</time>
-  <p>${esc(item.excerpt)}</p><a href="${esc(item.url)}">Release notes</a></li>`
+<li>${link(item.url, releaseName(item))} <time datetime="${esc(item.date)}">${esc(dateOf(item.date))}</time></li>`
 
 const RELEASES_FEED = { title: 'ZirekHQ releases', href: '/releases.xml' }
 
@@ -162,7 +163,7 @@ ${linkList([['GitHub', ORG], ...COMMUNITY.filter(([title]) => title !== 'Contrib
 
 const hero = () => `
 <section id="hero" aria-labelledby="hero-title"><h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
-<p><a class="button" href="#projects">Browse projects</a> <a class="button secondary" href="/home/">Read the docs</a></p></section>`
+<p class="actions"><a class="button" href="/home/voices.html">Hear the voices</a> <a class="button secondary" href="#projects">Browse projects</a> <a class="button secondary" href="/home/">Read the docs</a></p></section>`
 
 const mainContent = ({ projects, feed }) =>
   `<main id="main" tabindex="-1">${hero()}${projectsSection(projects)}${releasesSection(feed)}${helpSection()}${supportSection()}${communitySection()}</main>`
