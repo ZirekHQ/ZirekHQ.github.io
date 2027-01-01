@@ -9,6 +9,7 @@ const { loadPosts, parsePost, POSTS_DIR, FEEDS } = require('./posts')
 const { renderPost, renderIndex } = require('./render')
 const { blogFeed, releasesFeed } = require('./feeds')
 const { renderPage } = require('../home/render')
+const { layout } = require('../layout.fixture')
 const { siteSitemap, addToIndex, addToRobots } = require('../seo')
 
 const source = (over = '') => `= It's a <test> & more
@@ -23,7 +24,7 @@ Read link:/home/[the docs] and link:?a=1&b=2[a query].
 [.lang-ku]#Werger# text.
 `
 const post = (over, file = 'first-post.en.adoc') => parsePost(file, source(over))
-const model = (posts) => ({ posts, year: 2026 })
+const model = (posts) => ({ posts, layout })
 
 test('a post takes its address and language from the file name', () => {
   const { url, lang, title, draft } = post('', 'first-post.ku.adoc')
@@ -59,7 +60,7 @@ test('a post page sets its language, has one h1 and marks Kurmanji words', () =>
   assert.match(html, /<html lang="ku">/)
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1)
   assert.match(html, /<span lang="ku"/)
-  assert.match(html, /href="\/#projects"/)
+  assert.match(html, /href="\/blog\/">Blog</)
 })
 
 test('a post links to its own discussion, or to Discussions', () => {
@@ -104,18 +105,21 @@ test('named character references in a title become their characters', () => {
   assert.equal(p.title, 'Werger © — news')
 })
 
-test('the landing page links the blog only when it has posts, and always links Discussions', () => {
-  const page = (over) => renderPage({ projects: [], feed: [], year: 2026, ...over })
-  assert.doesNotMatch(page(), /href="\/blog\/"/)
-  assert.match(page({ hasBlog: true, blogFeeds: [FEEDS.all] }), /href="\/blog\/">Blog</)
-  assert.equal((page().match(/>Ask a question or report a word</g) ?? []).length, 2)
+test('the landing page names the blog feed and links Discussions', () => {
+  const html = renderPage({ projects: [], feed: [], layout, blogFeeds: [FEEDS.all] })
+  assert.match(html, /type="application\/rss\+xml" title="ZirekHQ blog" href="\/blog\/feed\.xml"/)
+  assert.match(html, />Ask a question or report a word</)
+})
+
+test('the blog page is there before the first post', () => {
+  assert.match(renderIndex(model([])), /No posts yet\./)
 })
 
 test('formatted titles render, and stay plain in metadata and feeds', () => {
   const p = parsePost('a.en.adoc', source().replace("It's a <test> & more", 'A *bold* [.lang-ku]#Werger#'))
   assert.equal(p.title, 'A bold Werger')
   const html = renderPost(p, model([p]))
-  assert.match(html, /<h1>A <strong>bold<\/strong> <span lang="ku"/)
+  assert.match(html, /<h1 class="page">A <strong>bold<\/strong> <span lang="ku"/)
   assert.match(html, /<title>A bold Werger · ZirekHQ<\/title>/)
 })
 
@@ -131,8 +135,8 @@ test('attributes and links are escaped exactly once', () => {
 
 test('the English header and footer are marked as English on a Kurmanji page', () => {
   const html = renderPost(post('', 'first-post.ku.adoc'), model([]))
-  assert.match(html, /<header class="site-header" lang="en">/)
-  assert.match(html, /<footer class="site-footer" lang="en">/)
+  assert.match(html, /<header lang="en" class="header">/)
+  assert.match(html, /<footer lang="en" class="footer flex">/)
   assert.match(html, /href="#main" lang="en"/)
 })
 

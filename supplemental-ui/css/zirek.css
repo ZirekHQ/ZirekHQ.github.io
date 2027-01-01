@@ -1,5 +1,7 @@
 /* ZirekHQ palette over the hominux docs UI bundle (vars.css). Plain CSS: supplemental files skip PostCSS. */
 :root {
+  --accent-background: #00d2ff;
+  --accent-font-color: #0b0f19;
   --color-accent-3: #006a85;
   --link-font-color: #006a85;
   --link_hover-font-color: #00536a;
@@ -21,4 +23,33 @@ html.dark-theme {
   --badge-font-color: #0b0f19;
   --selected-background-color: #00d2ff;
   --nav-link-hover-font-color: #00d2ff;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -6rem;
+  z-index: 1000;
+  padding: 0.5rem 1rem;
+  background: var(--accent-background);
+  color: var(--accent-font-color);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* The menu has more links than the bundle's, so it needs less space between them on small laptops. */
+@media screen and (min-width: 1024px) and (max-width: 1279.5px) {
+  .navbar-end > .navbar-item:not(.has-dropdown) {
+    padding: 0 0.4rem;
+  }
+
+  .navbar-end > .has-dropdown > .navbar-link {
+    padding-left: 0.4rem;
+  }
+
+  #search-input {
+    width: 7.5rem;
+  }
 }

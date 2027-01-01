@@ -5,7 +5,6 @@ site:
     logo: zirekhq-logo.png
     social_image: social-preview.png
     github_url: https://github.com/ZirekHQ
-    community_url: https://zirekhq.github.io/#help-wanted
     own_links: zirekhq.github.io,github.com/ZirekHQ
     extra_css: css/zirek.css
   start_page: home::index.adoc

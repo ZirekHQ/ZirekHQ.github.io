@@ -5,6 +5,7 @@ const path = require('node:path')
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { renderPage } = require('./render')
+const { layout } = require('../layout.fixture')
 
 const project = (over = {}) => ({
   slug: 'dengjen-nvda', name: 'dengjen-nvda', tagline: 'tag', logo: 'dengjen-nvda-logo.png', group: 'screen-readers',
@@ -12,7 +13,7 @@ const project = (over = {}) => ({
   releases: [{ tag: 'v4.1.0', date: '2026-10-01T00:00:00Z', url: 'u' }], versions: ['next', '4.x'],
   language: 'Python', license: 'GPL-2.0', stars: 3, openIssues: 2, ...over,
 })
-const model = (projects, feed = []) => ({ projects, feed, year: 2026 })
+const model = (projects, feed = []) => ({ projects, feed, layout })
 const configured = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/projects.json'), 'utf8'))
   .map((p) => ({ releases: [], versions: [], ...p }))
 
@@ -121,7 +122,7 @@ test('docs links and the nav point at the site root, not a language prefix', () 
 })
 
 test('visits are counted by a pinned script, and the footer says so', () => {
-  const html = renderPage({ projects: [], feed: [], year: 2026 })
+  const html = renderPage({ projects: [], feed: [], layout })
   assert.match(html, /<script data-goatcounter="https:\/\/zirekhq\.goatcounter\.com\/count" async src="https:\/\/gc\.zgo\.at\/count\.v\d+\.js" crossorigin="anonymous" integrity="sha384-[^"]{64}">/)
-  assert.match(html, /We count visits without cookies/)
+  assert.match(html, /We count visits to this page without cookies/)
 })

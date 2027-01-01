@@ -1,0 +1,15 @@
+{{!-- The landing page and the blog copy this footer from the built 404 page. --}}
+<footer class="footer flex">
+  <div id="brand-links">
+    <p class="smallest antialiased">Copyright © {{year}} {{site.title}}. Released under open-source licenses.</p>
+    <p class="smallest antialiased">
+      {{#with site.keys.githubUrl as |org|}}
+      <a href="{{org}}">GitHub</a> ·
+      <a href="{{org}}/ZirekHQ.github.io/discussions">Ask a question or report a word</a> ·
+      <a href="{{org}}/.github/blob/main/SECURITY.md">Security</a> ·
+      <a href="{{org}}/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a> ·
+      <a href="{{org}}/.github/blob/main/SUPPORT.md">Support</a>
+      {{/with}}
+    </p>
+  </div>
+</footer>
