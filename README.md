@@ -39,6 +39,10 @@ If this repository saves you time and effort, please consider supporting it!
 - 🐦 [Share on Twitter](https://twitter.com/intent/tweet?text=ZirekHQ%20-%20screen%20readers%20and%20local%20neural%20TTS%20for%20under-served%20languages&url=https%3A%2F%2Fgithub.com%2FZirekHQ%2FZirekHQ.github.io)
 - 💖 [Support on Open Collective](https://opencollective.com/zirek)
 
+## Page template
+
+Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
+
 ## Landing page
 
 `npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
@@ -61,7 +65,7 @@ Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.ado
 - Mark Kurmanji words in an English post with `[.lang-ku]#word#`, so screen readers pronounce them as Kurmanji.
 - To preview drafts, run `BLOG_DRAFTS=1 npm run build:home`, `BLOG_DRAFTS=1 npm run build:blog` and `npm run serve`.
 
-The build writes RSS feeds with the full text of each post: `/blog/feed.xml` for all posts, and `/blog/en/feed.xml` and `/blog/ku/feed.xml` for one language. `/releases.xml` lists new releases. While every post is a draft, the site shows no blog.
+The build writes RSS feeds with the full text of each post: `/blog/feed.xml` for all posts, and `/blog/en/feed.xml` and `/blog/ku/feed.xml` for one language. `/releases.xml` lists new releases.
 
 ## Visit counter
 

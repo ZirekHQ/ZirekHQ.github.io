@@ -136,53 +136,49 @@ const scriptSafeJson = (data) => JSON.stringify(data).replaceAll('<', ESCAPED_LT
 
 const structuredData = (data) => (data ? `<script type="application/ld+json">${scriptSafeJson(data)}</script>` : '')
 
-const head = ({ title, description, path, feeds = [], type = 'website', alternates = [], data }) => `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+const head = ({ title, description, path, feeds = [], type = 'website', alternates = [], data }, layout) => `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${esc(path)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${esc(type)}"><meta property="og:url" content="${SITE}${esc(path)}"><meta property="og:site_name" content="ZirekHQ">
 <meta property="og:image" content="${SITE}/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="icon" href="/assets/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/home.css">${feeds.map(feedLink).join('')}${alternates.map(alternateLink).join('')}${structuredData(data)}</head>`
-
-// `base` is '' on the landing page and '/' elsewhere, so section links work from every page.
-const nav = ({ base, hasBlog }) => `<nav aria-label="Primary"><a href="${base}#projects">Projects</a><a href="/home/">Docs</a>${hasBlog ? '<a href="/blog/">Blog</a>' : ''}<a href="${base}#releases">Releases</a><a href="${base}#help-wanted">Help wanted</a><a href="${base}#support">Support</a><a href="${ORG}">GitHub</a></nav>`
-
-const header = (navigation) => `
-<header class="site-header"${navigation.shellLang}><a class="brand" href="/"><img src="/assets/zirek-avatar.png" alt="" width="32" height="32"><span>ZirekHQ</span></a>
-${nav(navigation)}<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>◐</button></header>`
+${layout.head}<link rel="stylesheet" href="/assets/home.css">
+${layout.meta}
+${layout.icons}${feeds.map(feedLink).join('')}${alternates.map(alternateLink).join('')}${structuredData(data)}</head>`
 
 const COUNTER = 'https://zirekhq.goatcounter.com/count'
 
 // A pinned version with its hash: the browser refuses the script if the file ever changes.
 const counterScript = `<script data-goatcounter="${COUNTER}" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>`
 
-const footer = (year, shellLang) => `<footer class="site-footer"${shellLang}><p>Copyright © ${esc(year)} ZirekHQ. Released under open-source licenses.</p>
-${linkList([['GitHub', ORG], ...COMMUNITY.filter(([title]) => title !== 'Contribute')])}<p>We count visits without cookies, using ${link('https://www.goatcounter.com/privacy', 'GoatCounter')}.</p></footer>`
+const COUNTER_NOTE = `<p class="smallest">We count visits to this page without cookies, using ${link('https://www.goatcounter.com/privacy', 'GoatCounter')}.</p>`
+
+const footer = (layout) => layout.footer.replace('</footer>', `${COUNTER_NOTE}</footer>`)
 
 const hero = () => `
 <section id="hero" aria-labelledby="hero-title"><h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
 <p class="actions"><a class="button" href="/home/voices.html">Hear the voices</a> <a class="button secondary" href="#projects">Browse projects</a> <a class="button secondary" href="/home/">Read the docs</a></p></section>`
 
+// The theme script looks for `article.doc`; role="none" keeps it from being read out as an article.
 const mainContent = ({ projects, feed }) =>
-  `<main id="main" tabindex="-1">${hero()}${projectsSection(projects)}${releasesSection(feed)}${helpSection()}${supportSection()}${communitySection()}</main>`
+  `<article class="doc landing" role="none">${hero()}${projectsSection(projects)}${releasesSection(feed)}${helpSection()}${supportSection()}${communitySection()}</article>`
 
-const renderShell = ({ page, main, year, lang = 'en', base = '/', hasBlog = false }) => {
-  // The header and footer are in English on every page.
-  const shellLang = lang === 'en' ? '' : ' lang="en"'
+// The shared header and footer are in English on every page.
+const inEnglish = (html) => html.replace(/<(header|footer) class=/g, '<$1 lang="en" class=')
+
+const renderShell = ({ page, content, layout, lang = 'en' }) => {
+  const shared = lang === 'en' ? (html) => html : inEnglish
   return `<!doctype html>
-<html lang="${esc(lang)}">${head(page)}
-<body><a class="skip-link" href="#main"${shellLang}>Skip to main content</a>${header({ base, hasBlog, shellLang })}${main}${footer(year, shellLang)}<script src="/assets/home.js" defer></script>${counterScript}</body></html>`
+<html lang="${esc(lang)}">${head(page, layout)}
+<body class="site-page"><a class="skip-link" href="#main"${lang === 'en' ? '' : ' lang="en"'}>Skip to main content</a>${shared(layout.header)}
+<main id="main" class="article" tabindex="-1"><div class="content">${content}</div></main>${shared(footer(layout))}${counterScript}</body></html>`
 }
 
 const renderPage = (model) =>
   renderShell({
     page: { ...HOME_PAGE, feeds: [RELEASES_FEED, ...(model.blogFeeds ?? [])] },
-    main: mainContent(model),
-    year: model.year,
-    base: '',
-    hasBlog: model.hasBlog,
+    content: mainContent(model),
+    layout: model.layout,
   })
 
 module.exports = { renderPage, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL: DISCUSSIONS[1] }

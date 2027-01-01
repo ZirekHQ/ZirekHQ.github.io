@@ -67,6 +67,11 @@ const ratio = (a, b) => {
 const PAIRS = [
   ['body-font-color', 'body-background-color'],
   ['body-font-light-color', 'body-background-color'],
+  // Cards on the landing page.
+  ['body-font-color', 'panel-background-color'],
+  ['body-font-light-color', 'panel-background-color'],
+  // Buttons and version badges on the landing page.
+  ['accent-font-color', 'accent-background'],
   ['link-font-color', 'body-background-color'],
   ['link-font-color', 'panel-background-color'],
   ['link_hover-font-color', 'body-background-color'],

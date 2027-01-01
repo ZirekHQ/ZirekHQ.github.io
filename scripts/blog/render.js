@@ -44,14 +44,14 @@ const blogPosting = (post) => ({
   publisher: ORGANIZATION,
 })
 
-const renderPost = (post, { posts, year }) => {
+const renderPost = (post, { posts, layout }) => {
   const text = TEXT[post.lang]
-  const main = `<main id="main" tabindex="-1"><article class="post">
-<header><h1>${post.titleHtml}</h1><p class="meta">${esc(text.by)} ${esc(post.author)} · ${time(post)}${draftBadge(post)}</p>${translationLinks(post, posts)}</header>
+  const content = `<article class="doc post">
+<header><h1 class="page">${post.titleHtml}</h1><p class="meta">${esc(text.by)} ${esc(post.author)} · ${time(post)}${draftBadge(post)}</p>${translationLinks(post, posts)}</header>
 ${post.html}
-<footer class="post-footer"><p><a href="${esc(post.discussion ?? DISCUSSIONS_URL)}">${esc(text.reply)}</a></p><p><a href="/blog/">${esc(text.all)}</a></p></footer></article></main>`
+<footer class="post-footer"><p><a href="${esc(post.discussion ?? DISCUSSIONS_URL)}">${esc(text.reply)}</a></p><p><a href="/blog/">${esc(text.all)}</a></p></footer></article>`
   const page = { title: `${post.title} · ZirekHQ`, description: post.description, path: post.url, feeds: feedsWithPosts(posts), type: 'article', alternates: alternates(post, posts), data: blogPosting(post) }
-  return renderShell({ page, main, year, lang: post.lang, hasBlog: true })
+  return renderShell({ page, content, layout, lang: post.lang })
 }
 
 const listItem = (post) => `
@@ -60,15 +60,15 @@ const listItem = (post) => `
 
 const feedItem = ({ href, title }) => `<li><a href="${esc(href)}">${esc(title)}</a></li>`
 
-const renderIndex = ({ posts, year }) => {
+const renderIndex = ({ posts, layout }) => {
   const feeds = feedsWithPosts(posts)
-  const main = `<main id="main" tabindex="-1"><h1>Blog</h1>
-<ul class="feed">${posts.map(listItem).join('')}</ul>
+  const content = `<article class="doc post" role="none"><h1 class="page">Blog</h1>
+${posts.length === 0 ? '<p>No posts yet.</p>' : `<ul class="feed">${posts.map(listItem).join('')}</ul>`}
 <section id="subscribe" aria-labelledby="subscribe-title"><h2 id="subscribe-title">Subscribe</h2>
 <p>Add one of these RSS feeds to a feed reader to get new posts in full.</p>
-<ul class="links">${feeds.map(feedItem).join('')}</ul></section></main>`
+<ul class="links">${feeds.map(feedItem).join('')}</ul></section></article>`
   const page = { title: 'Blog · ZirekHQ', description: 'News and stories from ZirekHQ.', path: '/blog/', feeds }
-  return renderShell({ page, main, year, hasBlog: true })
+  return renderShell({ page, content, layout })
 }
 
 module.exports = { renderPost, renderIndex }

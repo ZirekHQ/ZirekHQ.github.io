@@ -5,6 +5,7 @@ const path = require('node:path')
 const { loadPosts, includeDrafts, POSTS_DIR, LANGUAGES, FEEDS } = require('./blog/posts')
 const { renderPost, renderIndex } = require('./blog/render')
 const { blogFeed } = require('./blog/feeds')
+const { readLayout } = require('./layout')
 
 const OUT = path.resolve(__dirname, '../build/site')
 
@@ -17,8 +18,7 @@ const write = (url, content) => {
 const main = () => {
   const posts = loadPosts(POSTS_DIR, { drafts: includeDrafts() })
   fs.rmSync(path.join(OUT, 'blog'), { recursive: true, force: true })
-  if (posts.length === 0) return console.log('blog: no published posts, nothing written')
-  const model = { posts, year: new Date().getFullYear() }
+  const model = { posts, layout: readLayout(OUT) }
   posts.forEach((post) => write(post.url, renderPost(post, model)))
   write('/blog/', renderIndex(model))
   // Drafts can show up in a preview build, but never in a feed.
