@@ -1,8 +1,7 @@
 = Too many platforms, too few translators
 :author: Ali Ustek
-:date: 2026-12-31
+:date: 2027-01-01
 :description: Why I'm building Dengjen Werger, one place to translate software into Kurmanji.
-:draft:
 
 For a while, the Kurmanji translation of NVDA, the free screen reader for Windows, ran through my inbox.
 
@@ -59,5 +58,5 @@ Nothing in the design is tied to Kurmanji. If it works for us, it could work for
 
 You can help before [.lang-ku]#Werger# is ready:
 
-* *Translate NVDA* on https://crowdin.com/project/nvda[Crowdin]. Blind Kurdish speakers will use what you write.
+* *Translate NVDA* on https://crowdin.com/project/nvda[Crowdin]. It's for blind Kurdish speakers who want to use their computer in their own language. Leave anything inside `{ }` and codes such as `%s` exactly as they are.
 * *Tell me what would make you stay.* If you've volunteered as a translator and stopped, I'd like to know why. Write to us in https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[discussions].
