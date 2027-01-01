@@ -1,0 +1,77 @@
+= Em kompîteran fêrî kurmancî dikin
+:author: Ali Ustek
+:date: 2027-01-01
+:description: Min çima li ser axaftina kurmancî û ekranxwînan dest bi kar kir, û ev kar ber bi ku ve diçe.
+
+Kesekî nêzîkî min nebîna ye û kompîtera xwe bi almanî, bi ekranxwîna JAWSê bi kar dianî. Rojekê ji min re got ku dixwaze kompîtera xwe bi kurmancî bi kar bîne û malperên kurmancî bixwîne.
+
+Ez lê geriyam û min NVDA dît, ekranxwîneke belaş a ji bo Windowsê. Min her wiha dît ku eSpeak, bernameyeke axaftinê ya belaş, jixwe dikare hinek kurmancî bixwîne. Parçe amade bûn, loma min biryar da ku NVDAyê wergerînim kurmancî.
+
+Di bihara 2018an de ez bi çend wergêrên din re li ser vî karî dixebitîm. Wê havînê min wergera me ya neqediyayî xiste projeyeke biçûk a bi navê https://github.com/ZirekHQ/nvdaku[nvdaku]. Bihara din min hewl da ku bilêvkirina kurmancî ya eSpeakê baştir bikim, û ez asê mam. Li jêr ez bêtir behsa wê dikim.
+
+Di 2026an de ez bi awayekî cidî vegeriyam ser vî karî. Pirsgirêk ji wergerê mezintir e. Ekranxwîneke ku menuyên wê bi kurmancî ne jî hewcedarî dengekî ye ku bikaribe kurmancî bixwîne. Divê ew deng li ser kompîtereke asayî bixebite, zû bersivê bide, û dema mirov bi du-sê qat leza asayî guhdarî dike jî zelal bimîne.
+
+Navê vî karî niha ZirekHQ ye: nermalava axaftinê û ekranxwînan a çavkaniya vekirî, ji bo zimanên ku şîrketên mezin guh nadin wan.
+
+== Berdewamkirina karê kesekî din
+
+Min ji sifirê dest pê nekir. Musharraf Omer motoreke axaftinê ya bi navê Sonata û pêvekeke NVDAyê ya ku wê bi kar tîne çêkiribû. Wî ragihand ku ji ber nakokiyên peymanê êdî nikare pêvekê biparêze.
+
+Min di nîsana 2026an de li ser pêvekê û di tebaxa heman salê de li ser motorê dest bi kar kir. Wî ji me xwest ku em navê Sonata nehêlin, loma navekî nû lazim bû. Min https://github.com/ZirekHQ/dengjen[Dengjen] hilbijart. Ez ne bawer im ku _dengjen_ peyveke rastîn e, lê ji bo min wateya wê hostayê deng e.
+
+Paşê min xwest ku ew ji bo demeke dirêj bimîne. Min kod nûjen û xurttir kir, û pirsgirêkên ewlehiyê yên ku min dîtin çareser kirin. Min gelek test jî lê zêde kirin: dema min motor wergirt 18 test hebûn, niha ji 2.000î zêdetir in. Ev girîng e, ji ber ku ez naxwazim tenê ez bikaribim wê bi ewlehî biguherînim.
+
+https://github.com/ZirekHQ/dengjen-nvda[Guhertoya NVDAyê] di Add-on Store ya fermî de ye. Ji bo daxistina dengekî înternet lazim e, lê ji bo bikaranîna wî ne lazim e.
+
+== Min çima dest bi eDengê kir
+
+Berî ku kompîter peyvekê bibêje, divê ew fêm bike ka tîp kîjan dengan nîşan didin. Gelek dengên çavkaniya vekirî vî karî ji bernameya eSpeak NG re dihêlin. Di nîsana 2019an de min https://github.com/espeak-ng/espeak-ng/commit/708ac12e[guhertina xwe ya yekem] jê re şand, da ku kurdiya wê baştir bikim.
+
+Zehmet bû. Ez endezyarê nermalavê me û min zimannasî nexwendiye. Divê min qaydeyên dengan fêm bikirana, û paşê ew bi awayekî binivîsandana ku eSpeak jê fêm bike. Herdu jî ji bo min tevlihev bûn.
+
+Loma ez li kesekî geriyam ku zimannasiya kurmancî dizane. Min gelek wext da vê yekê, lê min kesê guncaw nedît. Kesên ku min dîtin jî bi rastî fêm nedikirin ku eSpeak çi ye.
+
+Ez wan sûcdar nakim. Ji bo alîkariyê divê mirov zimannasiyê bizane, û divê bizane ka bernameyeke C çawa tê berhevkirin jî. Tu dengê peyvekê diguherînî, her tiştî ji nû ve berhev dikî, û paşê bi rêzika fermanan guhdarî dikî ka rast bûye an na. Paşê ji bo peyva din dîsa heman tişt. Ev ji bo min jî hêdî û zehmet bû, û berhevkirina nermalavê beşek ji karê min e.
+
+Di tebaxa 2026an de ez vegeriyam û min komek sererastkirinên kurmancî xistin eSpeak NG. Lê pirsgirêka bingehîn hê jî li wir bû: kesên ku ziman herî baş dizanin, ew kes bûn ku herî kêm dikarîbûn alîkariyê bikin.
+
+Ji ber vê yekê min di kanûna pêşîn a 2026an de dest bi https://github.com/ZirekHQ/eDeng[eDengê] kir. Ez wan beşên eSpeakê digirim ku rê li ber beşdaran digirin, û hewl didim ku her yekê çiqas ji destê min tê hêsan bikim, bi taybetî ji bo kesên ku ji teknîkê fêm nakin.
+
+Qayde ne koda C ne, dosyayên nivîsê yên sade ne, û bi her qaydeyê re peyvên mînak hene ku bixweber tên testkirin. Lê ne hewce ye ku tu dest bidî wan dosyayan. Tu dikarî di formekê de https://github.com/ZirekHQ/eDeng/blob/main/docs/modules/ROOT/pages/volunteer.adoc[bersiva pirsên li ser zimanê xwe bidî]: tîpek çawa tê gotin, hejmar çawa tên xwendin, kîjan peyv li gorî qaydeyan nînin. Em bersivên te dikin qayde û test.
+
+Ew hê neqediyaye. Form li ser GitHubê ne û bi îngilîzî ne. Malperek hatiye çêkirin ku dilxwaz dikarin dengên zimanê xwe lê binivîsin, guhdarî wan bikin û karê hev kontrol bikin, lê ew hê nehatiye vekirin. Kurmancî di rêza yekem de ye, û ew ê hê jî hin peyvan şaş bibêje. Dema wisa bibe, ez dixwazim pê bizanim.
+
+== Deng hewcedarî mirovan e
+
+Dengê me yê kurmancî yê yekem du axêver hene: Berfin û Renas. Ew bi tomarên ku https://zarok.tv[Zarok TV] dan me hatiye perwerdekirin, û ji bo bikaranîna ne-bazirganî belaş e. link:/home/voices.html[Tu dikarî wî di geroka xwe de biceribînî].
+
+Dengek têrê nake. Yên din bi wan kesan ve girêdayî ne ku amade ne li odeyeke bêdeng rûnin û hevokan bi dengekî bilind bixwînin.
+
+== Ji NVDAyê wêdetir
+
+Dengjen wekî dengê yek ekranxwînê li ser Windowsê dest pê kir. Ez naxwazim ew li wir bisekine. Ez wê dikim dengekî ku tu dikarî li ser amûrê bi xwe saz bikî, da ku her tiştê ku tu jixwe bi kar tînî bikaribe pê biaxive:
+
+* *Windows:* NVDA, JAWS û Narrator
+* *Mac:* VoiceOver
+* *Linux:* Orca
+* *Android:* TalkBack
+* *iPhone:* VoiceOver, paşê
+
+Guhertoyên destpêkê yên Windows û Linuxê ji bo ceribandinê derketine, û yên din hê tên çêkirin. link:/home/platforms.html[Rûpela What works where] rewşa niha nîşan dide. Dema dengê Windowsê amade bibe, NVDA êdî hewcedarî pêveka taybet nabe. Ew ê Dengjenê wekî her dengekî din ê Windowsê bibîne.
+
+Ew ne tenê ji bo kurmancî ye. Ez dixwazim ew piştgiriyê bide her zimanê ku teknolojiyê li paş hiştiye. Piştî wê, ez dixwazim li ser aliyê din bixebitim: ji axaftinê ber bi nivîsê, da ku mirov bikaribin bi zimanê xwe bi amûrên xwe re biaxivin.
+
+Ez dixwazim ev bigihîje çiqas kurdên nebîna ku pêkan e, li ser kompîteran û li ser telefonan. Di van demên dawî de ez hîn bûm ku li Herêma Kurdistanê ya Iraqê dibistaneke xwendekarên nebîna heye. Ez pir dixwazim tiştekî bidim wan ku bikaribin bi kar bînin.
+
+Ev kar bi kesekî dest pê kir ku dixwest malperekê bi zimanê xwe bixwîne. Pîvana me hê jî ew e.
+
+== Tu çawa dikarî alîkariyê bikî
+
+Ji bo piraniya tiştên ku kêm in axêverên kurdî lazim in, ne bernamesaz:
+
+* *Dengê xwe bide.* Heke tu 18 salî an mezintir bî û kurdî zimanê te yê zikmakî be, link:/voice-models/next/record-your-voice.html[rêbera tomarkirinê] rave dike ka çawa. Axêverên soranî û zazakî jî bi heman awayî bi xêr hatine.
+* *Ji me re bibêje ka çi şaş tê bihîstin.* Peyvê di https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[Discussions] de binivîse.
+* *Li ser Windowsê biceribîne.* Heke tu NVDAyê bi kar tînî, Dengjenê biceribîne û bibêje ka çi xera dibe.
+* *Di parastina wê de alîkar be.* Pêvek tenê parastvanekî xwe heye, û ev pir kêm e.
+
+Ez ê li vê blogê binivîsim ka çi dixebite, çi naxebite, û di vê rê de ez li ser zimanê xwe çi hîn dibim.
