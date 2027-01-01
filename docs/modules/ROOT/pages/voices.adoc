@@ -1,0 +1,30 @@
+= Voices
+:description: The Kurmanji voices Berfin and Renas: try them in your browser, what they are good at, their licence, and how to lend your own voice.
+
+Our first voice speaks Kurmanji. It has two speakers, [.lang-ku]#Berfin# and [.lang-ku]#Renas#.
+
+[#try]
+== Try it
+
+https://huggingface.co/spaces/rojanu/kurdish-tts[Open the Kurmanji voice demo] on Hugging Face. Type up to 500 characters, choose a speaker and press [.lang-ku]#*Dengê çêbike*# / *Generate*. You don't need to install anything or make an account.
+
+[#kurmanji]
+== Kurmanji: [.lang-ku]#Berfin# and [.lang-ku]#Renas#
+
+[cols="1,3"]
+|===
+|Speakers |[.lang-ku]#Berfin# (female) and [.lang-ku]#Renas# (male)
+|Trained on |About 2.7 hours of recordings provided by https://zarok.tv[Zarok TV]
+|Licence |https://creativecommons.org/licenses/by-nc/4.0/[CC BY-NC 4.0]: free for non-commercial use, with credit
+|Name in voice lists |`ku_TR-berfin_renas-medium`
+|Download and details |https://huggingface.co/rojanu/piper-ku-berfin-renas-medium[Model card on Hugging Face]
+|===
+
+The speech is clear enough to follow, but it was trained on few recordings and it says some words wrongly. xref:contribute.adoc[Tell us which ones], with the exact text and how it should sound.
+
+xref:platforms.adoc[What works where] shows how to use the voice on your device.
+
+[#more]
+== More voices
+
+New voices need people. If you are 18 or over and a native speaker, xref:voice-models::record-your-voice.adoc[Record your voice] explains what to record and how. Speakers of Sorani, Zazaki and other languages are welcome too.
