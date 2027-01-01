@@ -9,15 +9,15 @@ The Dengjen voices are ready to use with NVDA. The other platforms are at differ
 
 |Windows, with NVDA
 |*Ready.* Works with NVDA. +
-Install *Dengjen* from NVDA's Add-on Store. https://github.com/ZirekHQ/dengjen-nvda[About the add-on]
+Install *Dengjen* from NVDA's Add-on Store. After NVDA restarts, download the Kurmanji voice from the voice manager. https://github.com/ZirekHQ/dengjen-nvda[About the add-on]
 
 |Windows, as a system voice
-|*Early, for testing.* Works with Narrator, NVDA, JAWS and other programs that use SAPI5 voices. +
-Use the 64-bit installer in the https://github.com/ZirekHQ/dengjen/releases[dengjen releases]. It isn't signed yet, so Windows shows a warning. https://github.com/ZirekHQ/dengjen/blob/main/crates/frontends/sapi/README.md[Read this first]
+|*Early, for testing.* Works with Narrator, NVDA, JAWS and other 64-bit programs that use SAPI5 voices. +
+In the https://github.com/ZirekHQ/dengjen/releases[dengjen releases], pick the newest one named like `v5.1.0` and download `dengjen-sapi-<version>-x64-setup.exe`. It isn't signed yet, so Windows shows a warning. https://github.com/ZirekHQ/dengjen/blob/main/crates/frontends/sapi/README.md[Read this first]
 
 |Linux
 |*Early, for testing.* Works with Orca and other programs that use Speech Dispatcher. +
-You build it yourself. https://github.com/ZirekHQ/dengjen/blob/main/crates/frontends/speechd/README.md[Speech Dispatcher module]
+Install the `.deb` packages from the newest dengjen release named like `v5.1.0`, or use the install script. xref:dengjen::speech-dispatcher.adoc[Speech Dispatcher module]
 
 |macOS
 |*In development.* Will work with VoiceOver and Spoken Content. +

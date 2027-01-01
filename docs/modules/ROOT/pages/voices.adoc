@@ -16,7 +16,7 @@ https://huggingface.co/spaces/rojanu/kurdish-tts[Open the Kurmanji voice demo] o
 |Speakers |[.lang-ku]#Berfin# (female) and [.lang-ku]#Renas# (male)
 |Trained on |About 2.7 hours of recordings provided by https://zarok.tv[Zarok TV]
 |Licence |https://creativecommons.org/licenses/by-nc/4.0/[CC BY-NC 4.0]: free for non-commercial use, with credit
-|Name in voice lists |`ku_TR-berfin_renas-medium`
+|Voice key |`ku_TR-berfin_renas-medium`
 |Download and details |https://huggingface.co/rojanu/piper-ku-berfin-renas-medium[Model card on Hugging Face]
 |===
 
