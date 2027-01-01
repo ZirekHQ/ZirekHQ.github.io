@@ -52,7 +52,7 @@ const releasesFeed = (releases) =>
     self: '/releases.xml',
     description: 'New versions of ZirekHQ software.',
     lang: 'en',
-    items: releases.map((r) => ({ title: `${r.project} ${r.tag}`, link: r.url, date: r.date, description: r.excerpt })),
+    items: releases.map((r) => ({ title: `${r.project} ${r.tag}`, link: r.url, date: r.date, description: `${r.project} ${r.tag} is out. The release notes are on GitHub.` })),
   })
 
 module.exports = { blogFeed, releasesFeed }

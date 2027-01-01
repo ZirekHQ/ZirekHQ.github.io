@@ -93,9 +93,9 @@ test('the blog feed leaves links in code samples as written', () => {
   assert.match(blogFeed(FEEDS.en, [p], 'en'), /&lt;a href="page\.html"&gt;/)
 })
 
-test('the releases feed escapes release notes', () => {
-  const xml = releasesFeed([{ project: 'p', tag: 'v1.0.0', date: '2026-10-06T00:00:00Z', url: 'https://example.test/?a&b', excerpt: '<b>' }])
-  assert.match(xml, /<description>&amp;lt;b&amp;gt;<\/description>/)
+test('the releases feed names each release and escapes its link', () => {
+  const xml = releasesFeed([{ project: 'p', tag: 'v1.0.0', date: '2026-10-06T00:00:00Z', url: 'https://example.test/?a&b' }])
+  assert.match(xml, /<description>p v1\.0\.0 is out\. The release notes are on GitHub\.<\/description>/)
   assert.match(xml, /\?a&amp;b/)
 })
 

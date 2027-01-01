@@ -1,7 +1,6 @@
 'use strict'
 
 const API = 'https://api.github.com'
-const EXCERPT_MAX = 200
 const RELEASES_FETCHED = 30
 const RELEASES_KEPT = 5
 const REQUEST_TIMEOUT_MS = 15000
@@ -23,15 +22,7 @@ const getJson = async (fetchFn, url, token) => {
   return res.json()
 }
 
-const excerpt = (body = '') => {
-  const text = body
-    .replace(/\[([^\][]{0,200})\]\([^)]{0,500}\)/g, '$1')
-    .replace(/https?:\/\/\S+/g, '')
-    .replace(/[#*`>[\]]/g, '').replace(/\s+/g, ' ').trim()
-  return text.length > EXCERPT_MAX ? `${text.slice(0, EXCERPT_MAX - 1).trimEnd()}…` : text
-}
-
-const toRelease = (r) => ({ tag: r.tag_name, date: r.published_at, url: r.html_url, excerpt: excerpt(r.body ?? '') })
+const toRelease = (r) => ({ tag: r.tag_name, date: r.published_at, url: r.html_url })
 
 const STABLE_TAG = /^v\d+\.\d+\.\d+$/
 

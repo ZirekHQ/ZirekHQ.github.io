@@ -34,17 +34,6 @@ test('a repository with no releases yields an empty list', async () => {
   assert.deepEqual(data.releases, [])
 })
 
-test('a release with a null body yields an empty excerpt', async () => {
-  const base = '/repos/ZirekHQ/dengjen'
-  const fetchFn = fakeFetch({
-    [base]: repo,
-    [`${base}/releases`]: [release('v2.1.1', { body: null })],
-    [`${base}/releases/latest`]: release('v2.1.1', { body: null }),
-  })
-  const data = await fetchRepo(fetchFn, 'dengjen')
-  assert.equal(data.releases[0].excerpt, '')
-})
-
 const pagedFetch = (all) => async (url) => {
   const { pathname, searchParams } = new URL(url)
   const routes = {
