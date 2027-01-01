@@ -1,0 +1,77 @@
+= Teaching computers to speak Kurmanji
+:author: Ali Ustek
+:date: 2027-01-01
+:description: Why I started working on Kurmanji speech and screen readers, and where the work is going.
+
+Someone close to me is blind. They were using their computer in German, with a screen reader called JAWS. One day they told me they'd like to use it in Kurmanji, and read Kurmanji web pages.
+
+I started looking around and found NVDA, a free screen reader for Windows. I also found that eSpeak, a free speech program, could already read some basic Kurmanji. The pieces were there, so I decided to translate NVDA into Kurmanji.
+
+By the spring of 2018 I was working on it with a few other translators. That summer I put our unfinished translation into a small project called https://github.com/ZirekHQ/nvdaku[nvdaku]. The next spring I tried to improve how eSpeak pronounces Kurmanji, and got stuck. More on that below.
+
+In 2026 I came back to it properly. The problem is bigger than translation. A screen reader with Kurmanji menus still needs a voice that can read Kurmanji. That voice has to run on an ordinary computer, answer quickly, and stay clear when someone listens at two or three times normal speed.
+
+That work is now ZirekHQ: open source speech and screen-reader software for languages the big companies don't get around to.
+
+== Picking up someone else's work
+
+I didn't start from zero. Musharraf Omer had built Sonata, a speech engine, and an NVDA add-on that used it. He announced that contract conflicts meant he could no longer maintain the add-on.
+
+I began working on the add-on in April 2026 and on the engine that August. He asked us not to keep the Sonata name, so I needed a new one. I chose https://github.com/ZirekHQ/dengjen[Dengjen]. [.lang-ku]#_Deng_# is Kurmanji for sound. I'm not sure [.lang-ku]#_dengjen_# is a real word, but to me it means a virtuoso of sound, someone who has mastered it.
+
+Then I set about making it last. I modernised the code, made it more robust and fixed the security problems I found. I also added a lot of tests: the engine had 18 when I took it over and now has more than 2,000. That matters because I don't want to be the only person who can safely change it.
+
+The https://github.com/ZirekHQ/dengjen-nvda[NVDA version] is in the official Add-on Store. You need the internet to download a voice, but not to use it.
+
+== Why I started eDeng
+
+Before a computer can say a word, it has to work out which sounds the letters stand for. Many open source voices leave that to a program called eSpeak NG. In April 2019 I made https://github.com/espeak-ng/espeak-ng/commit/708ac12e[my first commit] to it, to improve its Kurdish.
+
+It was hard. I'm a software engineer with no background in linguistics. I had to make sense of the phonetic rules, then turn them into something eSpeak understands, and I found both confusing.
+
+So I went looking for someone who knew Kurmanji linguistics. I spent a lot of time on it and never found the right person. The people I did find didn't really understand what eSpeak was about.
+
+I can't blame them. To help, you need to know the linguistics, and you also need to know how to compile a C program. You change the sound of one word, compile everything, then use the command line to hear whether you got it right. Then you do it again for the next word. That was slow and difficult even for me, and compiling software is part of my job.
+
+In August 2026 I went back and got a batch of Kurmanji fixes into eSpeak NG. But the real problem was still there: the people who know the language best were the ones least able to help.
+
+That's why I started https://github.com/ZirekHQ/eDeng[eDeng] in December 2026. I'm taking the parts of eSpeak that shut contributors out and trying to make each one as easy as I can, especially for people with no technical background.
+
+The rules are plain text files instead of C code, and each one carries example words that are tested automatically. You don't have to touch those files, though. You can https://github.com/ZirekHQ/eDeng/blob/main/docs/modules/ROOT/pages/volunteer.adoc[answer questions about your own language] in a form: how a letter is said, how numbers are read, which words break the rules. We turn your answers into rules and tests.
+
+It isn't finished. The forms are on GitHub and in English. A website where volunteers can enter the sounds of their language, listen to them and check each other's work is built, but it isn't live yet. Kurmanji comes first, and it will still get words wrong. When it does, I want to hear about it.
+
+== A voice needs a person
+
+Our first Kurmanji voice has two speakers, [.lang-ku]#Berfin# and [.lang-ku]#Renas#. It was trained on recordings provided by https://zarok.tv[Zarok TV] and is free for non-commercial use. link:/home/voices.html[You can try it in your browser].
+
+One voice isn't enough. The next ones depend on people willing to sit in a quiet room and read sentences aloud.
+
+== Beyond NVDA
+
+Dengjen began as a voice for one screen reader on Windows. I don't want it to stop there. I'm turning it into a voice you can install on the device itself, so that whatever you already use can speak with it:
+
+* *Windows:* NVDA, JAWS and Narrator
+* *Mac:* VoiceOver
+* *Linux:* Orca
+* *Android:* TalkBack
+* *iPhone:* VoiceOver, later on
+
+Early versions for Windows and Linux are out for testing, and the others are still being built. link:/home/platforms.html[What works where] shows the current state. Once the Windows voice is ready, NVDA won't need a special add-on. It will find Dengjen like any other Windows voice.
+
+It isn't only for Kurmanji either. I want it to support any language that technology has left behind. After that, I'd like to work on the other direction: speech-to-text, so people can talk to their devices in their own language.
+
+I want this to reach as many blind Kurds as possible, on computers and on phones. I recently learned that there is a school for blind students in the Kurdistan Region of Iraq. I'd love to give them something they can use.
+
+It started with one person wanting to read a web page in their own language. That's still the test.
+
+== How you can help
+
+Most of what's missing needs Kurdish speakers, not programmers:
+
+* *Lend your voice.* If you are 18 or over and a native speaker, the link:/voice-models/next/record-your-voice.html[recording guide] explains how. Sorani and Zazaki speakers are just as welcome.
+* *Tell us what sounds wrong.* Post the word in our https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[discussions].
+* *Test on Windows.* If you use NVDA, try Dengjen and report what breaks.
+* *Help maintain it.* The add-on has one maintainer, which is one too few.
+
+I'll use this blog to write about what works, what doesn't, and what I learn about my own language along the way.
