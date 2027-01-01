@@ -58,7 +58,7 @@ test('each release is one link named after its project and version', () => {
 })
 
 test('the first button leads to the voices', () => {
-  assert.match(renderPage(model([project()])), /<a class="button" href="\/home\/voices\.html">Hear the voices<\/a>/)
+  assert.match(renderPage(model([project()])), /<p class="actions"><a class="button" href="\/home\/voices\.html">Hear the voices<\/a>/)
 })
 
 test('has a skip link, one main landmark and exactly one h1', () => {

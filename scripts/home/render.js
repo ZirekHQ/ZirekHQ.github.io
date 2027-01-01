@@ -69,8 +69,10 @@ const groupSection = ([key, title], projects) => {
 const projectsSection = (projects) =>
   `<section id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2>${GROUPS.map((g) => groupSection(g, projects)).join('')}</section>`
 
+const releaseName = (item) => `${item.project} ${item.tag}`
+
 const feedItem = (item) => `
-<li>${link(item.url, `${item.project} ${item.tag}`)} <time datetime="${esc(item.date)}">${esc(dateOf(item.date))}</time></li>`
+<li>${link(item.url, releaseName(item))} <time datetime="${esc(item.date)}">${esc(dateOf(item.date))}</time></li>`
 
 const RELEASES_FEED = { title: 'ZirekHQ releases', href: '/releases.xml' }
 
