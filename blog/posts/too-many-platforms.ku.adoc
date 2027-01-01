@@ -1,0 +1,62 @@
+= Platform pir in, wergêr hindik in
+:author: Ali Ustek
+:date: 2027-01-01
+:description: Ez çima Dengjen Werger çêdikim: yek cih ji bo wergerandina nermalavê bo kurmancî.
+
+Demekê, wergera kurmancî ya NVDAyê, ekranxwîna belaş a ji bo Windowsê, di ser e-nameya min re derbas dibû.
+
+Ez ji bo sê-çar wergêrên kurd kesê têkiliyê bûm. NVDAyê nivîsên xwe di dosyayeke mezin a wergerê de digirtin. Min ew dosya dadixist, dikir çend parçe û ji her kesî re parçeyek dişand. Dema parçe vedigeriyan, min ew dîsa dikirin yek dosya û ji NVDAyê re dişand. Paşê nivîs diguherîn û me ji nû ve dest pê dikir.
+
+Dîtina wan sê-çar kesan jî zehmet bû. Min nedixwest ku wextê wan bi dosyayan biçe.
+
+== Wergera NVDAyê çû ser înternetê
+
+Di 30ê hezîrana 2018an de min ji lîsteya wergêrên NVDAyê re nivîsî û https://groups.io/g/nvda-translations/topic/22906025[pêşniyar kir ku em derbasî platformeke serhêl bibin]. Ji wergêran re dê tenê gerokek lazim bûya. Ne hewce bû ku ew ji teknîkê fêm bikin. Wan ê karîbûya wergerên berê ji nû ve bi kar bînin û karê hev kontrol bikin.
+
+Her kes ne razî bû. Hin kes ji ber lêçûnê bi fikar bûn. Hinan digot dibe ku malper bi ekranxwînê re baş nexebite. Hinan jî dixwest bêyî înternetê bixebitin. Fikarên wan di cih de bûn, û tiştek neguherî.
+
+Li gorî min kar pir hêdî diçû. Ji ber vê yekê, mehek şûnde, min dev ji bendewariyê berda û bi xwe li ser Launchpadê, xizmeta Canonicalê, https://translations.launchpad.net/nvdaku[projeyeke NVDAyê ya kurdî] ava kir. Min dixwest wergerên her kesî li yek cihî bicivînim û ji wan bîra wergerê ya kurmancî ava bikim, da ku karê ku carekê hatiye kirin dîsa bi kêr were.
+
+NVDAyê Launchpad bi kar nedianî, loma min hê jî dosya di navbera herduyan de bi destan dibirin û dianîn. Ji bo bernameyê bi xwe ev yek dihat kirin. Lê dema me dest bi rêbera bikarhêner kir, pirsgirêk li ser hev kom bûn.
+
+Di gulana 2020an de ez vegeriyam heman mijarê, min dîsa pirsî û got ku ez dikarim di karê teknîkî de alîkariyê bikim.
+
+Di kanûna pêşîn a 2023yan de, zêdetirî pênc salan piştî peyama min a yekem, wergera NVDAyê derbasî Crowdinê bû. Ji bo min ev serkeftineke mezin bû. Niha wergêr dikare hesabekî veke û dest pê bike, bêyî ku dosya werin şandin. Wergerên kevn jî li wir in, loma ne hewce ye ku kes ji sifirê dest pê bike.
+
+== Pirsgirêka din
+
+Ne tenê NVDA hewcedarî kurmancî ye. Ez di nav komekê de jî bûm ku Ubuntu werdigerand. KDE, GNOME û Firefox jî hewcedarî wergêran in, û ew hemû heman platformê bi kar naynin.
+
+Tu yek ji wan çend kesên ku dixwazin alîkariyê bikin dibînî. Paşê tu jê dixwazî ku li vir hesabekî veke, li wir yekî din, û fêr bibe ka her malper çawa dixebite. Zimanekî mezin dikare vê yekê hilgire. Kurmancî nikare. Em mirovan winda dikin berî ku ew rêzekê jî wergerînin.
+
+Kar jî belav dibe. Kesek hevokekê ji bo projeyekê werdigerîne, û kesekî din wê dîsa ji bo projeyeke din werdigerîne, belkî jî bi awayekî din.
+
+== Yek cih ji bo wergerê
+
+https://github.com/ZirekHQ/dengjen-werger[Dengjen Werger] ji vir derket. _Dengjen_ navê motora me ya axaftinê ye, û ji bo min wateya wê hostayê deng e.
+
+Bi awayekî, min ev yek berê carekê ceribandibû. Projeya Launchpadê ji bo yek bernameyê yek bîra hevpar bû, û bi destan dihat meşandin. Dengjen Werger heman fikir e ji bo her bernameyê, lê vê carê nivîs bixweber diçin û tên.
+
+Fikir hêsan e:
+
+. Dengjen Werger nivîsên ku divê werin wergerandin ji gelek projeyan dicivîne.
+. Dilxwaz wan li yek cihî û bi yek hesabî werdigerînin.
+. Herî kêm kesekî din her wergerê kontrol dike û dipejirîne.
+. Dengjen Werger wergera pejirandî vedigerîne projeya ku jê hatiye.
+
+Her wergera pejirandî dikeve bîra wergerê ya hevpar a kurmancî jî. Dema hevokeke wekî wê di projeyeke din de derkeve, wergera berê dikare were pêşniyarkirin. Em çiqas zêde wergerînin, ewqas kêmtir kar du caran tê kirin.
+
+Tiştekî din jî heye ku ez dixwazim çareser bikim. Mirov dibêjin ku ew ê alîkariyê bikin, hinekî dikin, û paşê hêdî hêdî dûr dikevin. Ji ber vê yekê di Dengjen Wergerê de tu bi xwe hildibijêrî ku tu dikarî çiqas wext bidî, û heke tu li paş bimînî, ew tîne bîra te.
+
+== Niha di çi qonaxê de ye
+
+Dengjen Werger hê ji bo dilxwazan ne vekirî ye. Ez bi Crowdinê dest pê dikim, ji ber ku NVDA li wir e, û koda ku jê dixwîne û lê dinivîse dixebite. Launchpad, GNOME, KDE û Mozilla dê paşê werin, û ev bi wê yekê ve girêdayî ye ka her platform wergerên ku bi vî awayî têne şandin qebûl dike an na.
+
+Di sêwirana wê de tiştek tenê ji bo kurmancî nîne. Heke ew ji bo me bixebite, dikare ji bo her zimanê ku nermalava wê ya ji bo wergerandinê ji wergêrên wê zêdetir e jî bixebite.
+
+== Heke tu bi kurmancî dizanî
+
+Tu dikarî berî ku Dengjen Werger amade bibe jî alîkariyê bikî:
+
+* *NVDAyê wergerîne* li ser https://crowdin.com/project/nvda[Crowdinê]. Ev ji bo kurdên nebîna ye ku dixwazin kompîtera xwe bi zimanê xwe bi kar bînin. Her tiştê di nav `{ }` de û kodên wekî `%s` wekî xwe bihêle.
+* *Ji min re bibêje ka çi dê te li vî karî bihêle.* Heke te berê bi dilxwazî werger kiriye û dev jê berdaye, ez dixwazim sedema wê bizanim. Di https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[Discussions] de ji me re binivîse.
