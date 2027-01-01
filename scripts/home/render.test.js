@@ -116,3 +116,9 @@ test('docs links and the nav point at the site root, not a language prefix', () 
   assert.match(html, /href="\/home\/">Read the docs</)
   assert.doesNotMatch(html, /href="\/en\//)
 })
+
+test('visits are counted by a pinned script, and the footer says so', () => {
+  const html = renderPage({ projects: [], feed: [], year: 2026 })
+  assert.match(html, /<script data-goatcounter="https:\/\/zirekhq\.goatcounter\.com\/count" async src="https:\/\/gc\.zgo\.at\/count\.v\d+\.js" crossorigin="anonymous" integrity="sha384-[^"]{64}">/)
+  assert.match(html, /We count visits without cookies/)
+})

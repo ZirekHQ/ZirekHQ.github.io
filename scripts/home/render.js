@@ -152,8 +152,13 @@ const header = (navigation) => `
 <header class="site-header"${navigation.shellLang}><a class="brand" href="/"><img src="/assets/zirek-avatar.png" alt="" width="32" height="32"><span>ZirekHQ</span></a>
 ${nav(navigation)}<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>◐</button></header>`
 
+const COUNTER = 'https://zirekhq.goatcounter.com/count'
+
+// A pinned version with its hash: the browser refuses the script if the file ever changes.
+const counterScript = `<script data-goatcounter="${COUNTER}" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>`
+
 const footer = (year, shellLang) => `<footer class="site-footer"${shellLang}><p>Copyright © ${esc(year)} ZirekHQ. Released under open-source licenses.</p>
-${linkList([['GitHub', ORG], ...COMMUNITY.filter(([title]) => title !== 'Contribute')])}</footer>`
+${linkList([['GitHub', ORG], ...COMMUNITY.filter(([title]) => title !== 'Contribute')])}<p>We count visits without cookies, using ${link('https://www.goatcounter.com/privacy', 'GoatCounter')}.</p></footer>`
 
 const hero = () => `
 <section id="hero" aria-labelledby="hero-title"><h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
@@ -167,7 +172,7 @@ const renderShell = ({ page, main, year, lang = 'en', base = '/', hasBlog = fals
   const shellLang = lang === 'en' ? '' : ' lang="en"'
   return `<!doctype html>
 <html lang="${esc(lang)}">${head(page)}
-<body><a class="skip-link" href="#main"${shellLang}>Skip to main content</a>${header({ base, hasBlog, shellLang })}${main}${footer(year, shellLang)}<script src="/assets/home.js" defer></script></body></html>`
+<body><a class="skip-link" href="#main"${shellLang}>Skip to main content</a>${header({ base, hasBlog, shellLang })}${main}${footer(year, shellLang)}<script src="/assets/home.js" defer></script>${counterScript}</body></html>`
 }
 
 const renderPage = (model) =>
