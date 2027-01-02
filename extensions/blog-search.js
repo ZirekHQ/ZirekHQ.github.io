@@ -25,6 +25,9 @@ const trimmer = (token) => {
   return plain === word ? kept : [kept, kept.clone(() => plain)]
 }
 
+// Lunr warns about a function without a name. Only the search side of the index is saved, and this is not in it.
+lunr.Pipeline.registerFunction(trimmer, 'zirekTrimmer')
+
 /** A post in the shape the index generator expects of an Antora page. */
 const toPage = (post) => ({
   out: {},

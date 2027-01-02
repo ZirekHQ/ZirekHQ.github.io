@@ -43,6 +43,8 @@ html { scroll-padding-top: calc(var(--navbar-height) + 1rem); }
 .site-page .nav-menu .context { padding-bottom: .5rem; }
 .site-page .nav-text { font-weight: 700; }
 .site-page .nav-text:hover { background: none; }
+/* The theme script closes the other groups when the address changes to a section of the page. */
+.site-page .nav-item > .nav-list { display: block; }
 
 .badge { display: inline-block; padding: .1rem .5rem; border-radius: 1rem; background: var(--accent-background); color: var(--accent-font-color); font-size: .75rem; font-weight: 700; vertical-align: middle; }
 .badge.archived { border: 1px solid currentColor; background: transparent; color: var(--body-font-light-color); }

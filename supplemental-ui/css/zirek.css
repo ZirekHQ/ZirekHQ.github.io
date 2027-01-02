@@ -123,3 +123,20 @@ button.navbar-link {
   pointer-events: auto;
   animation: none;
 }
+
+/* The ZirekHQ menu is short, so its groups are headings that stay open. */
+.nav-container[data-component="home"] .nav-item > .nav-list {
+  display: block;
+}
+
+.nav-container[data-component="home"] .nav-item-toggle {
+  display: none;
+}
+
+.nav-container[data-component="home"] .nav-item-toggle + .nav-text {
+  margin-left: 10px;
+  padding-left: 12px;
+  background: none;
+  font-weight: 700;
+  cursor: default;
+}
