@@ -41,7 +41,7 @@ const addUnlistedPages = (trees, pages, startUrl) => {
   const root = folderOf(startUrl)
   const targets = unlisted.map((page) => {
     const folder = folderOf(page.pub.url)
-    return folder === root ? undefined : listForFolder(trees.flatMap(({ items }) => items ?? []), folder)
+    return folder === root ? undefined : trees.reduce((found, { items = [] }) => found ?? listForFolder(items, folder), undefined)
   })
   unlisted.forEach((page, i) => (targets[i] ?? restOf(tree.items ??= [])).push(toEntry(page)))
   return unlisted

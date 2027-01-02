@@ -34,6 +34,12 @@ test('a page in a folder joins the entries of that folder', () => {
   assert.equal(trees[0].items.length, 3)
 })
 
+test('a page joins its folder when that folder is at the top level of the menu', () => {
+  const trees = [{ items: [entry(START), entry('/p/guide/a.html')] }]
+  addUnlistedPages(trees, [page('/p/guide/b.html', 'B')], START)
+  assert.deepEqual(trees[0].items.map(({ url }) => url), [START, '/p/guide/a.html', '/p/guide/b.html'])
+})
+
 test('listed, start and hidden pages are not added', () => {
   const trees = menu()
   const pages = [page(START, 'Start'), page('/p/b.html', 'B'), page('/p/h.html', 'H', { 'page-menu': 'hidden' })]
