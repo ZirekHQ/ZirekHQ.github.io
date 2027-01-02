@@ -1,0 +1,5 @@
+{{#each @root.site.components}}
+{{#if (eq (project_group ./name) ../group)}}
+            <a class="navbar-item" href="{{{relativize ./url}}}">{{> component-logo name=./name class="navbar-project-logo"}}{{./title}}</a>
+{{/if}}
+{{/each}}

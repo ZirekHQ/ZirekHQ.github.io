@@ -34,7 +34,7 @@ html { scroll-padding-top: calc(var(--navbar-height) + 1rem); }
 .site-page .topic { padding: 1.5rem 1rem; }
 .site-page .card h3, .site-page .card h4 { margin: .5rem 0; padding: 0; font-size: 1.1rem; }
 .site-page .card p { margin-bottom: .5rem; }
-.landing .card-logo { border-radius: 14px; }
+.site-page .card-logo { border-radius: 14px; }
 
 .landing .helps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
 .landing .help h3 { margin: 0 0 .5rem; padding: 0; font-size: 1.15rem; }
@@ -57,3 +57,15 @@ html { scroll-padding-top: calc(var(--navbar-height) + 1rem); }
 .site-page .blog { max-width: 60rem; }
 .site-page .blog h1 { margin: 2.5rem 0 .5rem; }
 .post-footer { border-top: 1px solid var(--panel-border-color); margin-top: 2rem; padding-top: 1rem; }
+
+.projects { max-width: 72rem !important; }
+.projects h1 { margin: 2.5rem 0 .5rem; font-family: var(--font-family-special); font-weight: 700; }
+
+.landing section { padding-top: 2.5rem !important; }
+.landing .sample { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem 3rem; align-items: center; }
+.landing .sample blockquote { padding: 2rem; border-radius: .75rem; background: #0b0f19; color: #00d2ff; font-size: 1.4rem; font-weight: 600; text-align: center; }
+.landing .sample blockquote p { margin: 0; }
+.landing .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1.5rem; margin: 1.5rem 0; padding: 0; list-style: none; counter-reset: step; }
+.landing .steps li { margin: 0; padding-top: 1rem; border-top: 3px solid var(--accent-background); counter-increment: step; }
+.landing .steps h3 { margin: 0 0 .5rem; padding: 0; font-size: 1.15rem; }
+.landing .steps h3::before { content: counter(step) ". "; }

@@ -18,9 +18,10 @@
     <div id="topbar-nav" class="navbar-menu">
       <div class="navbar-end">
         <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link" href="{{{siteRootPath}}}/home/">Learn</a>
+          <button type="button" class="navbar-link">Learn</button>
           <div class="navbar-dropdown">
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/">Overview</a>
+            <a class="navbar-item" href="{{{siteRootPath}}}/home/get-started.html">Get started</a>
+            <a class="navbar-item" href="{{{siteRootPath}}}/home/why.html">Why Zirek</a>
             <a class="navbar-item" href="{{{siteRootPath}}}/home/voices.html">Voices</a>
             <a class="navbar-item" href="{{{siteRootPath}}}/home/platforms.html">What works where</a>
             <a class="navbar-item" href="{{{siteRootPath}}}/home/architecture.html">Architecture</a>
@@ -28,21 +29,21 @@
           </div>
         </div>
         <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link" href="{{{siteRootPath}}}/#projects">Projects</a>
+          <button type="button" class="navbar-link">Projects</button>
           <div class="navbar-dropdown">
-            <a class="navbar-item" href="{{{siteRootPath}}}/#projects">Overview</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/#releases">Latest releases</a>
-            <span class="navbar-heading">Documentation</span>
-            {{#each site.components}}
-            {{#unless (eq ./name "home")}}
-            <a class="navbar-item" href="{{{relativize ./url}}}">{{> component-logo name=./name class="navbar-project-logo"}}{{./title}}</a>
-            {{/unless}}
-            {{/each}}
+            <a class="navbar-item" href="{{{siteRootPath}}}/projects/">Overview</a>
+            <a class="navbar-item" href="{{{siteRootPath}}}/projects/#releases">Latest releases</a>
+            <span class="navbar-heading">Screen readers</span>
+            {{> project-links group="screen-readers"}}
+            <span class="navbar-heading">Speech synthesis</span>
+            {{> project-links group="speech-synthesis"}}
+            <span class="navbar-heading">Translation</span>
+            {{> project-links group="translation"}}
           </div>
         </div>
         <a class="navbar-item" href="{{{siteRootPath}}}/blog/">Blog</a>
         <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link" href="{{{siteRootPath}}}/#help-wanted">Community</a>
+          <button type="button" class="navbar-link">Community</button>
           <div class="navbar-dropdown">
             <a class="navbar-item" href="{{{siteRootPath}}}/home/contribute.html">Contribute</a>
             <a class="navbar-item" href="{{{siteRootPath}}}/home/get-involved.html">Get involved</a>

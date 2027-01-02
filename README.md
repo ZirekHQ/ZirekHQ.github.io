@@ -41,11 +41,11 @@ If this repository saves you time and effort, please consider supporting it!
 
 ## Page template
 
-Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The menus are in `header-content.hbs` and the footer columns in `footer-content.hbs`; a new project also needs its logo in `supplemental-ui/helpers/component_logo.js`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
+Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The menus are in `header-content.hbs` and the footer columns in `footer-content.hbs`; a new project also needs its logo in `supplemental-ui/helpers/component_logo.js` and, unless it is a speech synthesis project, its group in `project_group.js`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
 
 ## Landing page
 
-`npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
+`npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. The projects and releases are on `/projects/`, written by the same script; old links such as `/#dengjen` are sent there. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
 
 ## Blog
 

@@ -1,0 +1,38 @@
+= Why Zirek
+:description: Why Zirek exists, what makes its voices and tools different, and what still needs work.
+
+Zirek makes software that reads and speaks the languages large vendors don't get around to. Kurmanji came first. The tools are built so that other languages can follow.
+
+[#gap]
+== A translated menu is not enough
+
+To use a computer in your own language without seeing the screen, you need two things: a screen reader with menus in that language, and a voice that can read it. Large vendors rarely offer both for smaller languages. We work on the voice, on the rules for how words sound, and on the translation.
+
+[#private]
+== It runs on your own device
+
+You need the internet to download a voice, but not to use it. The text being read stays on your computer, there is no account, and it keeps working when the connection doesn't.
+
+[#screen-readers]
+== It fits the screen reader you already use
+
+The voices are ready for NVDA on Windows. We are working on system voices for Windows, Linux, Mac and Android, so that any program on the device can use them. xref:platforms.adoc[What works where] shows how far each one is.
+
+[#people]
+== You don't have to be a programmer to improve it
+
+The people who know a language best are often shut out by the tools. In https://github.com/ZirekHQ/eDeng[eDeng], pronunciation rules are plain text files with example words that are tested automatically. Native speakers can answer questions about their language, and we turn the answers into rules. You can also xref:voice-models::record-your-voice.adoc[record your voice] or xref:contribute.adoc[report a word that sounds wrong].
+
+[#open]
+== It is open source
+
+You can read the code, change it and share it. If we stop, someone else can carry on, just as we carried on Musharraf Omer's work on Sonata. Voices have their own licences: the Kurmanji voice is free for non-commercial use.
+
+[#not-yet]
+== What isn't good enough yet
+
+* The Kurmanji voice says some words wrongly. It learned from about 2.7 hours of recordings.
+* Only NVDA support is ready for everyday use.
+* Most projects have one maintainer.
+
+If you can help with any of these, xref:get-involved.adoc[get involved]. To hear it for yourself, xref:get-started.adoc[get started]. The story behind the project is link:/blog/en/teaching-computers-kurmanji/[on the blog].

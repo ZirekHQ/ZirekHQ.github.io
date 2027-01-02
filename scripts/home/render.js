@@ -51,7 +51,7 @@ const projectLinks = (project) =>
 const card = (project) => `
 <article class="card" id="${esc(project.slug)}">
   <img class="card-logo" src="/assets/${esc(project.logo)}" alt="" width="64" height="64">
-  <h4>${esc(project.name)}${versionBadge(project)}${archivedBadge(project)}</h4>
+  <h3>${esc(project.name)}${versionBadge(project)}${archivedBadge(project)}</h3>
   <p>${esc(project.tagline)}</p>
   <p class="meta">${metaLine(project)}</p>
   ${hasDocs(project) ? `<p class="versions">Documented versions: ${versionLinks(project)}</p>` : ''}
@@ -62,11 +62,10 @@ const groupSection = ([key, title], projects) => {
   const members = projects.filter((p) => p.group === key)
   return members.length === 0
     ? ''
-    : `<div class="group"><h3>${esc(title)}</h3><div class="cards">${members.map(card).join('')}</div></div>`
+    : `<section id="${key}" aria-labelledby="${key}-title"><h2 id="${key}-title">${esc(title)}</h2><div class="cards">${members.map(card).join('')}</div></section>`
 }
 
-const projectsSection = (projects) =>
-  `<section id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2>${GROUPS.map((g) => groupSection(g, projects)).join('')}</section>`
+const projectGroups = (projects) => GROUPS.map((group) => groupSection(group, projects)).join('')
 
 const releaseName = (item) => `${item.project} ${item.tag}`
 
@@ -146,7 +145,7 @@ const wave = (side) => `<svg class="wave ${side}" viewBox="0 0 236 100" aria-hid
 
 const hero = () => `
 <section id="hero" class="band" aria-labelledby="hero-title">${wave('left')}${wave('right')}<h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
-<p class="actions"><a class="button" href="/home/voices.html">Hear the voices</a> <a class="button secondary" href="/home/contribute.html">Help your language</a></p></section>`
+<p class="actions"><a class="button" href="/home/get-started.html">Get started</a> <a class="button secondary" href="/home/why.html">Why Zirek</a></p></section>`
 
 const newsLink = ({ url, titleHtml, lang }) => `<a href="${esc(url)}" lang="${esc(lang)}">${titleHtml}</a>`
 
@@ -159,7 +158,7 @@ const newsStrip = (posts = []) => {
 const TOPICS = [
   { title: 'Kurmanji voices', text: 'Two speakers, Berfin and Renas. Type a sentence and hear it in your browser.', href: '/home/voices.html', logo: 'voice-models-logo.png' },
   { title: 'Screen readers', text: 'Use the voices with NVDA on Windows, and see what is ready on other systems.', href: '/home/platforms.html', logo: 'dengjen-nvda-logo.png' },
-  { title: 'How words sound', text: 'Answer questions about your language, and we turn them into pronunciation rules.', href: '/edeng/next/volunteer.html', logo: 'zirek-avatar.png' },
+  { title: 'How words sound', text: 'Answer questions about your language, and we turn them into pronunciation rules.', href: '/edeng/next/volunteer.html', logo: 'edeng-logo.png' },
   { title: 'Translation', text: 'One place to translate software into your language. We are still building it.', href: '/dengjen-werger/next/', logo: 'dengjen-werger-logo.png' },
 ]
 
@@ -169,9 +168,38 @@ const topic = ({ title, text, href, logo }) =>
 const topicsSection = () =>
   `<section id="topics" aria-labelledby="topics-title"><h2 id="topics-title">What we work on</h2><div class="cards topics">${TOPICS.map(topic).join('')}</div></section>`
 
+const sampleSection = () => `
+<section id="sample" aria-labelledby="sample-title"><div class="sample">
+<blockquote lang="ku"><p>Silav! Ez dikarim kurmancî bixwînim.</p></blockquote>
+<div><h2 id="sample-title">Type it, hear it</h2>
+<p>Write a sentence in Kurmanji, choose Berfin or Renas, and listen. It works in your browser, with nothing to install.</p>
+<p>${link('https://huggingface.co/spaces/rojanu/kurdish-tts', 'Open the voice demo')}</p></div></div></section>`
+
+const STEPS = [
+  { title: 'Text', text: 'Your screen reader sends the text on the screen.' },
+  { title: 'Sounds', text: 'Pronunciation rules work out how each word is said.', href: '/projects/#eDeng', project: 'eDeng' },
+  { title: 'Voice', text: 'A voice trained on recordings turns the sounds into speech.', href: '/projects/#voice-models', project: 'voice-models' },
+  { title: 'Speech', text: 'The engine plays it, on your own device.', href: '/projects/#dengjen', project: 'dengjen' },
+]
+
+const step = ({ title, text, href, project }) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p>${href ? `<p>${link(href, project)}</p>` : ''}</li>`
+
+const stepsSection = () => `
+<section id="how" aria-labelledby="how-title"><h2 id="how-title">How it fits together</h2><ol class="steps">${STEPS.map(step).join('')}</ol>
+<p class="more">${link('/projects/', 'See all projects')}</p></section>`
+
+// Project cards and releases used to be on the landing page, and other sites link to them there.
+const movedScript = (projects) => {
+  const moved = ['projects', 'releases', ...projects.map((project) => project.slug)]
+  return `<script>if(${scriptSafeJson(moved)}.includes(location.hash.slice(1)))location.replace('/projects/'+location.hash)</script>`
+}
+
 // The theme script looks for `article.doc`; role="none" keeps it from being read out as an article.
-const mainContent = ({ projects, feed, posts }) =>
-  `<article class="doc landing" role="none">${hero()}${newsStrip(posts)}${topicsSection()}${projectsSection(projects)}${releasesSection(feed)}${helpSection()}</article>`
+const mainContent = ({ projects, posts }) =>
+  `${movedScript(projects)}<article class="doc landing" role="none">${hero()}${newsStrip(posts)}${topicsSection()}${sampleSection()}${stepsSection()}${helpSection()}</article>`
+
+const projectsContent = ({ projects, feed }) =>
+  `<article class="doc projects" role="none"><h1 id="projects" class="page">Projects</h1><p>Everything we build, with its documentation, releases and source.</p>${projectGroups(projects)}${releasesSection(feed)}</article>`
 
 // The shared header and footer are in English on every page.
 const inEnglish = (html) => html.replace(/<(header|footer) class=/g, '<$1 lang="en" class=')
@@ -195,4 +223,11 @@ const renderPage = (model) =>
     layout: model.layout,
   })
 
-module.exports = { renderPage, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL }
+const renderProjects = (model) =>
+  renderShell({
+    page: { title: 'Projects · ZirekHQ', description: 'The ZirekHQ projects: screen-reader add-ons, speech engine, pronunciation rules, voices and translation tools.', path: '/projects/', feeds: [RELEASES_FEED] },
+    content: projectsContent(model),
+    layout: model.layout,
+  })
+
+module.exports = { renderPage, renderProjects, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL }

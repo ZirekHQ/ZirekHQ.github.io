@@ -43,7 +43,7 @@
     "slug": "eDeng",
     "name": "eDeng",
     "tagline": "Text to phonemes for speech engines, with language rules in plain data files.",
-    "logo": "zirek-avatar.png",
+    "logo": "edeng-logo.png",
     "group": "speech-synthesis",
     "docsComponent": "edeng",
     "getUrl": "https://github.com/ZirekHQ/eDeng",

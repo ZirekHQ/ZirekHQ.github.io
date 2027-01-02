@@ -99,3 +99,27 @@ footer.footer {
   font-size: 15.2px;
   font-weight: 700;
 }
+
+/* Menu titles that open a list are buttons, not links. */
+button.navbar-link {
+  margin: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+@media screen and (max-width: 1023.5px) {
+  button.navbar-link {
+    width: 100%;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+/* Show an open list at once: the bundle fades it in, and a quick Tab press would skip it. */
+.navbar-item.is-hoverable:focus-within .navbar-dropdown {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  animation: none;
+}
