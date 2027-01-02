@@ -2,6 +2,7 @@
 
 const { esc } = require('../html')
 const { sidebar } = require('../sidebar')
+const GROUPS = require('../../data/project-groups.json')
 
 const SITE = 'https://zirekhq.github.io'
 const ORG = 'https://github.com/ZirekHQ'
@@ -9,11 +10,6 @@ const FUNDING = 'https://opencollective.com/zirek'
 const DESCRIPTION = 'Speech and screen-reader software for under-served languages.'
 const MISSION = "Software that reads and speaks the languages large vendors don't get around to."
 const LEAD = 'Two strands that meet: screen-reader support for under-served languages, and the local neural speech synthesis that makes a screen reader usable in the first place.'
-const GROUPS = [
-  ['screen-readers', 'Screen readers'],
-  ['speech-synthesis', 'Speech synthesis'],
-  ['translation', 'Translation'],
-]
 
 const repoUrl = (project) => `${ORG}/${project.slug}`
 const dateOf = (iso) => iso.slice(0, 10)
@@ -58,7 +54,7 @@ const card = (project) => `
   <p class="project-links">${projectLinks(project)}</p>
 </article>`
 
-const groupSection = ([key, title], projects) => {
+const groupSection = ({ key, title }, projects) => {
   const members = projects.filter((p) => p.group === key)
   return members.length === 0
     ? ''
@@ -226,7 +222,7 @@ const renderPage = (model) =>
 const projectItem = (project) => ({ href: `#${project.slug}`, html: esc(project.name) })
 
 const projectsSidebar = (projects) => {
-  const groups = GROUPS.map(([key, title]) => ({ title, items: projects.filter((p) => p.group === key).map(projectItem) }))
+  const groups = GROUPS.map(({ key, title }) => ({ title, items: projects.filter((p) => p.group === key).map(projectItem) }))
   const news = { title: 'News', items: [{ href: '#releases', html: 'Latest releases' }] }
   return sidebar({ title: 'Projects', href: '/projects/', label: 'Projects', current: true, groups: [...groups.filter(({ items }) => items.length > 0), news] })
 }

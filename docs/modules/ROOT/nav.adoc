@@ -1,13 +1,13 @@
 * xref:index.adoc[Overview]
 * Start here
-** xref:get-started.adoc[Get started]
-** xref:why.adoc[Why Zirek]
-** xref:vision.adoc[Where we're heading]
+** xref:get-started.adoc[]
+** xref:why.adoc[]
+** xref:vision.adoc[]
 * Learn more
-** xref:voices.adoc[Voices]
-** xref:platforms.adoc[What works where]
-** xref:architecture.adoc[Architecture]
-** xref:accessibility.adoc[Accessibility]
+** xref:voices.adoc[]
+** xref:platforms.adoc[]
+** xref:architecture.adoc[]
+** xref:accessibility.adoc[]
 * Take part
-** xref:contribute.adoc[Contribute · Beşdar bibe]
-** xref:get-involved.adoc[Get involved]
+** xref:contribute.adoc[]
+** xref:get-involved.adoc[]

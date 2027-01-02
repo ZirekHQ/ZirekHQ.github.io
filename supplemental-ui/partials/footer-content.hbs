@@ -4,13 +4,9 @@
     <div>
       <p class="footer-title" id="footer-learn">Learn</p>
       <ul aria-labelledby="footer-learn">
-        <li><a href="{{{siteRootPath}}}/home/get-started.html">Get started</a></li>
-        <li><a href="{{{siteRootPath}}}/home/why.html">Why Zirek</a></li>
-        <li><a href="{{{siteRootPath}}}/home/vision.html">Where we're heading</a></li>
-        <li><a href="{{{siteRootPath}}}/home/voices.html">Voices</a></li>
-        <li><a href="{{{siteRootPath}}}/home/platforms.html">What works where</a></li>
-        <li><a href="{{{siteRootPath}}}/home/architecture.html">Architecture</a></li>
-        <li><a href="{{{siteRootPath}}}/home/accessibility.html">Accessibility</a></li>
+        {{#each (site_menu "learn")}}
+        <li><a href="{{#if (eq ./urlType 'internal')}}{{{relativize ./url}}}{{else}}{{{./url}}}{{/if}}">{{{./content}}}</a></li>
+        {{/each}}
       </ul>
     </div>
     <div>
@@ -26,8 +22,9 @@
     <div>
       <p class="footer-title" id="footer-community">Community</p>
       <ul aria-labelledby="footer-community">
-        <li><a href="{{{siteRootPath}}}/home/contribute.html">Contribute</a></li>
-        <li><a href="{{{siteRootPath}}}/home/get-involved.html">Get involved</a></li>
+        {{#each (site_menu "community")}}
+        <li><a href="{{#if (eq ./urlType 'internal')}}{{{relativize ./url}}}{{else}}{{{./url}}}{{/if}}">{{{./content}}}</a></li>
+        {{/each}}
         <li><a href="{{site.keys.githubUrl}}/ZirekHQ.github.io/discussions">Ask a question or report a word</a></li>
         <li><a href="{{site.keys.githubUrl}}">GitHub</a></li>
       </ul>
