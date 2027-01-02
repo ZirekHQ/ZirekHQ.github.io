@@ -10,7 +10,9 @@ const time = (date) => `<time datetime="${esc(date)}">${esc(DATE_FORMAT.format(n
 const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`
 const newestFirst = (a, b) => b.date.localeCompare(a.date)
 
+// The release notes come first; highlights.json covers releases whose notes have no highlights.
 const highlightsOf = ({ slug, releases: [latest] }, highlights) => {
+  if (latest.highlights) return latest.highlights
   const entry = highlights[slug]
   return entry && latest.tag.startsWith(`v${entry.series}.`) ? entry.items : []
 }
@@ -56,7 +58,7 @@ const renderReleases = (model, highlights = HIGHLIGHTS) =>
     layout: model.layout,
   })
 
-/** The newest releases that `data/highlights.json` has nothing to say about, as "name tag". */
+/** The newest releases without highlights in their notes or in `data/highlights.json`, as "name tag". */
 const projectsWithoutHighlights = (projects, highlights = HIGHLIGHTS) =>
   released(projects).filter((project) => highlightsOf(project, highlights).length === 0).map(({ name, releases }) => `${name} ${releases[0].tag}`)
 

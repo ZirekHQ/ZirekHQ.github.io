@@ -22,7 +22,23 @@ const getJson = async (fetchFn, url, token) => {
   return res.json()
 }
 
-const toRelease = (r) => ({ tag: r.tag_name, date: r.published_at, url: r.html_url })
+const HIGHLIGHT = /^- \*\*(.+?):\*\* (.+)$/
+
+/** The list under "## Highlights of X.Y" in release notes, when X.Y is the series of `tag`. */
+const highlightsIn = (notes, tag) => {
+  const lines = (notes ?? '').split(/\r?\n/)
+  const start = lines.findIndex((line) => line.startsWith('## Highlights of ') && tag.startsWith(`v${line.slice('## Highlights of '.length).trim()}.`))
+  if (start === -1) return undefined
+  const rest = lines.slice(start + 1)
+  const end = rest.findIndex((line) => line.startsWith('#'))
+  const items = (end === -1 ? rest : rest.slice(0, end)).map((line) => HIGHLIGHT.exec(line)).filter(Boolean)
+  return items.length === 0 ? undefined : items.map(([, title, text]) => ({ title, text }))
+}
+
+const toRelease = (r) => {
+  const highlights = highlightsIn(r.body, r.tag_name)
+  return { tag: r.tag_name, date: r.published_at, url: r.html_url, ...(highlights ? { highlights } : {}) }
+}
 
 const STABLE_TAG = /^v\d+\.\d+\.\d+$/
 
@@ -64,4 +80,4 @@ const fetchRepo = async (fetchFn, slug, token) => {
   }
 }
 
-module.exports = { fetchRepo }
+module.exports = { fetchRepo, highlightsIn }

@@ -30,6 +30,14 @@ test('highlights last for their whole series and never show for another one', ()
   }
 })
 
+test('highlights from the release notes replace the ones in highlights.json', () => {
+  const fromNotes = project({ releases: [{ ...release('v6.0.1'), highlights: [{ title: 'From GitHub', text: 'Yes.' }] }] })
+  const html = render([fromNotes])
+  assert.match(html, /<strong>From GitHub:<\/strong> Yes\./)
+  assert.doesNotMatch(html, /Signed/)
+  assert.deepEqual(projectsWithoutHighlights([fromNotes], {}), [])
+})
+
 test('projects without a release have no card, and the newest release comes first', () => {
   const html = render([
     project({ slug: 'old', name: 'old', releases: [release('v1.0.0', '2026-01-01T00:00:00Z')] }),

@@ -41,7 +41,7 @@ const main = async () => {
   fs.writeFileSync(path.join(OUT, 'projects/index.html'), renderProjects(model))
   fs.mkdirSync(path.join(OUT, 'releases'), { recursive: true })
   fs.writeFileSync(path.join(OUT, 'releases/index.html'), renderReleases(model))
-  projectsWithoutHighlights(model.projects).forEach((name) => console.warn(`release highlights: none for ${name} in data/highlights.json`))
+  projectsWithoutHighlights(model.projects).forEach((name) => console.warn(`release highlights: none for ${name} in its release notes or data/highlights.json`))
   fs.writeFileSync(path.join(OUT, 'releases.xml'), releasesFeed(model.feed))
   console.log(`landing page built from ${source} data`)
 }

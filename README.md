@@ -59,13 +59,21 @@ Links that lead outside the docs, such as Discussions, are in `supplemental-ui/p
 
 ## Release highlights
 
-`/releases/` has a card for the newest stable release of each project. Versions, dates and links come from GitHub. The highlights are written by hand in `data/highlights.json`:
+`/releases/` has a card for the newest stable release of each project. Versions, dates, links and highlights come from GitHub. The site reads the highlights from a section of the release notes that looks like this:
+
+```
+## Highlights of 4.3
+
+- **Pauses:** You can set the pause between sentences.
+```
+
+dengjen-nvda adds the section when it releases, from its `.github/release-highlights.md`. For a release without one, the page uses `data/highlights.json`:
 
 ```
 "dengjen": { "series": "6.0", "items": [{ "title": "Older processors", "text": "The gRPC server now starts on x64 processors without AVX2." }] }
 ```
 
-An entry shows for every release of its series, here `v6.0.x`. When a new series comes out, its card has no highlights until you replace the entry, and the build prints which ones are missing. Write one to four, for the people who use the project, most important first.
+An entry shows for every release of its series, here `v6.0.x`. Without either, the card has no highlights, and the build prints which ones are missing. Write one to four, for the people who use the project, most important first.
 
 ## Blog
 
