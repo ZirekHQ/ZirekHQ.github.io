@@ -20,13 +20,9 @@
         <div class="navbar-item has-dropdown is-hoverable">
           <button type="button" class="navbar-link">Learn</button>
           <div class="navbar-dropdown">
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/get-started.html">Get started</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/why.html">Why Zirek</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/vision.html">Where we're heading</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/voices.html">Voices</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/platforms.html">What works where</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/architecture.html">Architecture</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/accessibility.html">Accessibility</a>
+            {{#each (site_menu "learn")}}
+            <a class="navbar-item" href="{{#if (eq ./urlType 'internal')}}{{{relativize ./url}}}{{else}}{{{./url}}}{{/if}}">{{{./content}}}</a>
+            {{/each}}
           </div>
         </div>
         <div class="navbar-item has-dropdown is-hoverable">
@@ -34,20 +30,21 @@
           <div class="navbar-dropdown">
             <a class="navbar-item" href="{{{siteRootPath}}}/projects/">Overview</a>
             <a class="navbar-item" href="{{{siteRootPath}}}/projects/#releases">Latest releases</a>
-            <span class="navbar-heading">Screen readers</span>
-            {{> project-links group="screen-readers"}}
-            <span class="navbar-heading">Speech synthesis</span>
-            {{> project-links group="speech-synthesis"}}
-            <span class="navbar-heading">Translation</span>
-            {{> project-links group="translation"}}
+            {{#each (project_menu)}}
+            <span class="navbar-heading">{{./title}}</span>
+            {{#each ./components}}
+            <a class="navbar-item" href="{{{relativize ./url}}}">{{> component-logo name=./name class="navbar-project-logo"}}{{./title}}</a>
+            {{/each}}
+            {{/each}}
           </div>
         </div>
         <a class="navbar-item" href="{{{siteRootPath}}}/blog/">Blog</a>
         <div class="navbar-item has-dropdown is-hoverable">
           <button type="button" class="navbar-link">Community</button>
           <div class="navbar-dropdown">
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/contribute.html">Contribute</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/home/get-involved.html">Get involved</a>
+            {{#each (site_menu "community")}}
+            <a class="navbar-item" href="{{#if (eq ./urlType 'internal')}}{{{relativize ./url}}}{{else}}{{{./url}}}{{/if}}">{{{./content}}}</a>
+            {{/each}}
             <a class="navbar-item" href="{{site.keys.githubUrl}}/ZirekHQ.github.io/discussions">Ask a question</a>
             <a class="navbar-item" href="{{site.keys.githubUrl}}">GitHub</a>
             <a class="navbar-item" href="{{site.keys.fundingUrl}}">Support the work</a>

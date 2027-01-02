@@ -114,6 +114,8 @@ antora:
     - require: ./extensions/lang-roles.js
     - require: ./extensions/doc-versions.js
       unversioned: [home]
+    # Builds the menus from data/ and each project's pages.
+    - require: ./extensions/menus.js
     - require: '@antora/lunr-extension'
     # Adds the blog posts to the index that the extension above writes.
     - require: ./extensions/blog-search.js

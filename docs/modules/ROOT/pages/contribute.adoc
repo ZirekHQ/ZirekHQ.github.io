@@ -1,4 +1,5 @@
 = Contribute · Beşdar bibe
+:navtitle: Contribute
 :description: How to help Zirek without writing code: translate, check pronunciation, donate your voice, ask questions, or write code.
 
 You don't need to write code to help. Pick the role that suits you; each one takes a few minutes to start.

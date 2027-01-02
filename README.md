@@ -41,7 +41,17 @@ If this repository saves you time and effort, please consider supporting it!
 
 ## Page template
 
-Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The menus are in `header-content.hbs` and the footer columns in `footer-content.hbs`; a new project also needs its logo in `supplemental-ui/helpers/component_logo.js` and, unless it is a speech synthesis project, its group in `project_group.js`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
+Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`.
+
+## Menus
+
+`extensions/menus.js` and the helpers in `supplemental-ui/helpers/` build the menus during the docs build:
+
+- **Left menu of a project:** the order and groups come from its `docs/modules/ROOT/nav.adoc`. Write `xref:page.adoc[]` without a name and the menu uses the page's title, or its `:navtitle:`. A page that `nav.adoc` leaves out is added by itself: next to the other pages of its folder, or in a last group named "More". Put `:page-menu: hidden` in a page to keep it out.
+- **Projects menu, its groups and logos:** from `data/projects.json` and `data/project-groups.json`, which the projects page uses too. The build stops if a docs component has no project there.
+- **Learn and Community, in the header and footer:** from this repository's own `docs/modules/ROOT/nav.adoc`. Its last group is Community and the groups before it are Learn.
+
+Links that lead outside the docs, such as Discussions, are in `supplemental-ui/partials/header-content.hbs` and `footer-content.hbs`.
 
 ## Landing page
 
