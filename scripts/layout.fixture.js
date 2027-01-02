@@ -15,7 +15,7 @@ const DOCS_PAGE = `<!DOCTYPE html>
 <header class="header"><nav aria-label="Main"><a href="/home/">Docs</a> <a href="/blog/">Blog</a></nav></header>
 <script>toggle()</script>
 <main class="article">Oops</main>
-<footer class="footer flex"><p>Copyright</p></footer>
+<footer class="footer"><div class="footer-legal"><p>Copyright</p></div></footer>
 <script src="/_/js/site.js"></script>
 </body></html>`
 

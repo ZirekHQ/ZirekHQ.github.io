@@ -41,7 +41,7 @@ If this repository saves you time and effort, please consider supporting it!
 
 ## Page template
 
-Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
+Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The menus are in `header-content.hbs` and the footer columns in `footer-content.hbs`; a new project also needs its logo in `supplemental-ui/helpers/component_logo.js`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
 
 ## Landing page
 
@@ -49,7 +49,7 @@ Every page has the same header, menu, search, footer and dark-mode switch. They 
 
 ## Blog
 
-Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.adoc`. A translation has the same slug, and the two pages link to each other. The page address is `/blog/<lang>/<slug>/`.
+Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.adoc`. A translation has the same slug, and the two pages link to each other. The page address is `/blog/<lang>/<slug>/`. Posts appear on the blog page and in its sidebar by language, and the newest one is linked from the landing page.
 
 ```
 = Title

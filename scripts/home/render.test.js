@@ -117,7 +117,7 @@ test('card heading has no trailing space without a release badge', () => {
 test('docs links and the nav point at the site root, not a language prefix', () => {
   const html = renderPage(model(configured))
   assert.match(html, /<a href="\/home\/">Docs<\/a>/)
-  assert.match(html, /href="\/home\/">Read the docs</)
+  assert.match(html, /href="\/home\/voices\.html">Hear the voices</)
   assert.doesNotMatch(html, /href="\/en\//)
 })
 
