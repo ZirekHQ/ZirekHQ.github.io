@@ -1,0 +1,42 @@
+{
+  "dengjen-nvda": {
+    "series": "4.2",
+    "items": [
+      { "title": "Kurmanji voice", "text": "The voice manager now offers a Kurmanji voice, along with voices in 15 other new languages." },
+      { "title": "No more freezing", "text": "Voices load in the background, so NVDA keeps responding while one loads." },
+      { "title": "New sound settings", "text": "You can turn on a softer night mode, a steadier volume, and stereo that follows where things are on the screen." },
+      { "title": "Japanese", "text": "The add-on is translated into Japanese, and the voice manager installs the dictionary that Japanese voices need." }
+    ]
+  },
+  "dengjen": {
+    "series": "6.0",
+    "items": [
+      { "title": "Before you upgrade from 5.1", "text": "This release has breaking changes. For example, the gRPC server now needs TLS when you set a token." },
+      { "title": "Safer voice downloads", "text": "The official voice list is signed, and every downloaded file is checked against it." },
+      { "title": "Kurmanji with eDeng", "text": "Piper voices now read Kurmanji with the rules in eDeng." },
+      { "title": "Older processors", "text": "The gRPC server now starts on x64 processors without AVX2." }
+    ]
+  },
+  "nvda-addon-testkit": {
+    "series": "2.0",
+    "items": [
+      { "title": "New minimum versions", "text": "It needs NVDA 2026.1 and Python 3.13 or later. Stay on 1.x to test with older NVDA versions." },
+      { "title": "Safer test runs", "text": "Each session has its own token, and a saved NVDA download is checked again every time it is used." }
+    ]
+  },
+  "espeak-ng-oxide": {
+    "series": "0.3",
+    "items": [
+      { "title": "Use it from C", "text": "It builds a libespeak-ng library that can stand in for the original one." },
+      { "title": "Phoneme events", "text": "A program can follow the speech sound by sound." },
+      { "title": "Speed and pitch", "text": "These changes now run on libsonic, a Rust port of the library that eSpeak NG uses." }
+    ]
+  },
+  "dengjen-tashkeel": {
+    "series": "3.0",
+    "items": [
+      { "title": "Smaller Java releases", "text": "A release on Maven Central is about 4 MB instead of 53 MB. The model is a separate download that Maven fetches for you." },
+      { "title": "Before you upgrade from 2.x", "text": "Java programs now have to supply ONNX Runtime 1.28 or later themselves." }
+    ]
+  }
+}

@@ -29,7 +29,6 @@
           <button type="button" class="navbar-link">Projects</button>
           <div class="navbar-dropdown">
             <a class="navbar-item" href="{{{siteRootPath}}}/projects/">Overview</a>
-            <a class="navbar-item" href="{{{siteRootPath}}}/projects/#releases">Latest releases</a>
             {{#each (project_menu)}}
             <span class="navbar-heading">{{./title}}</span>
             {{#each ./components}}
@@ -38,7 +37,15 @@
             {{/each}}
           </div>
         </div>
-        <a class="navbar-item" href="{{{siteRootPath}}}/blog/">Blog</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <button type="button" class="navbar-link">Resources</button>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="{{{siteRootPath}}}/blog/">Blog</a>
+            <a class="navbar-item" href="{{{siteRootPath}}}/releases/">Release highlights</a>
+            <a class="navbar-item" href="{{{siteRootPath}}}/releases.xml">Releases feed (RSS)</a>
+            <a class="navbar-item" href="{{site.keys.githubUrl}}">GitHub</a>
+          </div>
+        </div>
         <div class="navbar-item has-dropdown is-hoverable">
           <button type="button" class="navbar-link">Community</button>
           <div class="navbar-dropdown">
@@ -46,7 +53,6 @@
             <a class="navbar-item" href="{{#if (eq ./urlType 'internal')}}{{{relativize ./url}}}{{else}}{{{./url}}}{{/if}}">{{{./content}}}</a>
             {{/each}}
             <a class="navbar-item" href="{{site.keys.githubUrl}}/ZirekHQ.github.io/discussions">Ask a question</a>
-            <a class="navbar-item" href="{{site.keys.githubUrl}}">GitHub</a>
             <a class="navbar-item" href="{{site.keys.fundingUrl}}">Support the work</a>
           </div>
         </div>

@@ -55,7 +55,17 @@ Links that lead outside the docs, such as Discussions, are in `supplemental-ui/p
 
 ## Landing page
 
-`npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. The projects and releases are on `/projects/`, written by the same script; old links such as `/#dengjen` are sent there. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
+`npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. The projects are on `/projects/` and the releases on `/releases/`, written by the same script; old links such as `/#dengjen` are sent there. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
+
+## Release highlights
+
+`/releases/` has a card for the newest stable release of each project. Versions, dates and links come from GitHub. The highlights are written by hand in `data/highlights.json`:
+
+```
+"dengjen": { "series": "6.0", "items": [{ "title": "Older processors", "text": "The gRPC server now starts on x64 processors without AVX2." }] }
+```
+
+An entry shows for every release of its series, here `v6.0.x`. When a new series comes out, its card has no highlights until you replace the entry, and the build prints which ones are missing. Write one to four, for the people who use the project, most important first.
 
 ## Blog
 
@@ -85,4 +95,4 @@ The landing page and the blog load [GoatCounter](https://www.goatcounter.com), w
 
 ## Search engines
 
-Antora writes a sitemap for the docs. `scripts/seo.js` adds the landing page and the published blog posts, and names the sitemap in `robots.txt`. To verify the site in Google Search Console, put the `google….html` file it gives you in `home/`, which is copied to the site root.
+Antora writes a sitemap for the docs. `scripts/seo.js` adds the landing page, the projects and releases pages and the published blog posts, and names the sitemap in `robots.txt`. To verify the site in Google Search Console, put the `google….html` file it gives you in `home/`, which is copied to the site root.

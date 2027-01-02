@@ -25,7 +25,7 @@ test('a docs page without one of the parts stops the build', () => {
 
 test('the shared header links every part of the site', () => {
   const header = partial('header-content')
-  for (const target of ['/projects/', '/projects/#releases', '/blog/']) {
+  for (const target of ['/projects/', '/releases/', '/releases.xml', '/blog/']) {
     assert.ok(header.includes(`href="{{{siteRootPath}}}${target}"`), target)
   }
   for (const menu of ['(site_menu "learn")', '(project_menu)', '(site_menu "community")']) assert.ok(header.includes(menu), menu)

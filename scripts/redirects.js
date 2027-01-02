@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const SITE = 'https://zirekhq.github.io'
-const SKIPPED = [/^index\.html$/, /^404\.html$/, /^_\//, /^assets\//, /^en\//, /^blog\//, /^projects\//]
+const SKIPPED = [/^index\.html$/, /^404\.html$/, /^_\//, /^assets\//, /^en\//, /^blog\//, /^projects\//, /^releases\//]
 
 const isDocsPage = (file) => file.endsWith('.html') && !SKIPPED.some((rx) => rx.test(file))
 
