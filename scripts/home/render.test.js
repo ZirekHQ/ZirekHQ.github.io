@@ -148,3 +148,10 @@ test('old landing-page links to projects and releases lead to the projects page'
   assert.equal(visit('#help-wanted'), undefined)
   assert.equal(visit(''), undefined)
 })
+
+test('the projects page has a sidebar with a link to every project, in groups', () => {
+  const html = renderProjects(model(configured))
+  const nav = /<nav class="nav-menu" aria-label="Projects">[\s\S]*?<\/nav>/.exec(html)[0]
+  configured.forEach((p) => assert.ok(nav.includes(`href="#${p.slug}"`), p.slug))
+  for (const title of ['Screen readers', 'Speech synthesis', 'Translation']) assert.ok(nav.includes(`<span class="nav-text">${title}</span>`), title)
+})

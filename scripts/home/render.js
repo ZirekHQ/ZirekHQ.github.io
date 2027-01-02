@@ -1,7 +1,7 @@
 'use strict'
 
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
-const esc = (text = '') => String(text).replace(/[&<>"']/g, (c) => ESCAPES[c])
+const { esc } = require('../html')
+const { sidebar } = require('../sidebar')
 
 const SITE = 'https://zirekhq.github.io'
 const ORG = 'https://github.com/ZirekHQ'
@@ -223,11 +223,20 @@ const renderPage = (model) =>
     layout: model.layout,
   })
 
+const projectItem = (project) => ({ href: `#${project.slug}`, html: esc(project.name) })
+
+const projectsSidebar = (projects) => {
+  const groups = GROUPS.map(([key, title]) => ({ title, items: projects.filter((p) => p.group === key).map(projectItem) }))
+  const news = { title: 'News', items: [{ href: '#releases', html: 'Latest releases' }] }
+  return sidebar({ title: 'Projects', href: '/projects/', label: 'Projects', current: true, groups: [...groups.filter(({ items }) => items.length > 0), news] })
+}
+
 const renderProjects = (model) =>
   renderShell({
     page: { title: 'Projects · ZirekHQ', description: 'The ZirekHQ projects: screen-reader add-ons, speech engine, pronunciation rules, voices and translation tools.', path: '/projects/', feeds: [RELEASES_FEED] },
     content: projectsContent(model),
     layout: model.layout,
+    sidebar: projectsSidebar(model.projects),
   })
 
 module.exports = { renderPage, renderProjects, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL }
