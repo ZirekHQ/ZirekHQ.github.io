@@ -12,7 +12,6 @@ const MISSION = "Software that reads and speaks the languages large vendors don'
 const LEAD = 'Two strands that meet: screen-reader support for under-served languages, and the local neural speech synthesis that makes a screen reader usable in the first place.'
 
 const repoUrl = (project) => `${ORG}/${project.slug}`
-const dateOf = (iso) => iso.slice(0, 10)
 const latestOf = (project) => project.releases[0]
 const hasDocs = (project) => Boolean(project.docsComponent) && project.versions.length > 0
 const docsVersion = (project) => project.versions.find((v) => v !== 'next') ?? project.versions[0]
@@ -63,20 +62,7 @@ const groupSection = ({ key, title }, projects) => {
 
 const projectGroups = (projects) => GROUPS.map((group) => groupSection(group, projects)).join('')
 
-const releaseName = (item) => `${item.project} ${item.tag}`
-
-const feedItem = (item) => `
-<li>${link(item.url, releaseName(item))} <time datetime="${esc(item.date)}">${esc(dateOf(item.date))}</time></li>`
-
 const RELEASES_FEED = { title: 'ZirekHQ releases', href: '/releases.xml' }
-
-const feedList = (feed) =>
-  feed.length === 0 ? '<p>No releases yet.</p>' : `<ul class="feed">${feed.map(feedItem).join('')}</ul>`
-
-const releasesSection = (feed) => `
-<section id="releases" aria-labelledby="releases-title"><h2 id="releases-title">Latest releases</h2>
-${feedList(feed)}
-<p>${link(RELEASES_FEED.href, 'Subscribe to releases (RSS)')}</p></section>`
 
 const HELP = [
   { title: 'Lend your voice', text: 'New voices are trained on recordings of native speakers. The guide explains what to read and how to record it.', href: '/voice-models/next/record-your-voice.html', label: 'Record your voice' },
@@ -184,18 +170,21 @@ const stepsSection = () => `
 <section id="how" aria-labelledby="how-title"><h2 id="how-title">How it fits together</h2><ol class="steps">${STEPS.map(step).join('')}</ol>
 <p class="more">${link('/projects/', 'See all projects')}</p></section>`
 
-// Project cards and releases used to be on the landing page, and other sites link to them there.
+// Releases used to be a section of the landing page, then of the projects page, and other sites link to them there.
+const MOVED_RELEASES = `if(location.hash==='#releases')location.replace('/releases/')`
+
+// Project cards used to be on the landing page, and other sites link to them there.
 const movedScript = (projects) => {
-  const moved = ['projects', 'releases', ...projects.map((project) => project.slug)]
-  return `<script>if(${scriptSafeJson(moved)}.includes(location.hash.slice(1)))location.replace('/projects/'+location.hash)</script>`
+  const moved = ['projects', ...projects.map((project) => project.slug)]
+  return `<script>${MOVED_RELEASES};else if(${scriptSafeJson(moved)}.includes(location.hash.slice(1)))location.replace('/projects/'+location.hash)</script>`
 }
 
 // The theme script looks for `article.doc`; role="none" keeps it from being read out as an article.
 const mainContent = ({ projects, posts }) =>
   `${movedScript(projects)}<article class="doc landing" role="none">${hero()}${newsStrip(posts)}${topicsSection()}${sampleSection()}${stepsSection()}${helpSection()}</article>`
 
-const projectsContent = ({ projects, feed }) =>
-  `<article class="doc projects" role="none"><h1 id="projects" class="page">Projects</h1><p>Everything we build, with its documentation, releases and source.</p>${projectGroups(projects)}${releasesSection(feed)}</article>`
+const projectsContent = ({ projects }) =>
+  `<script>${MOVED_RELEASES}</script><article class="doc projects" role="none"><h1 id="projects" class="page">Projects</h1><p>Everything we build, with its documentation, releases and source.</p>${projectGroups(projects)}</article>`
 
 // The shared header and footer are in English on every page.
 const inEnglish = (html) => html.replace(/<(header|footer) class=/g, '<$1 lang="en" class=')
@@ -223,7 +212,7 @@ const projectItem = (project) => ({ href: `#${project.slug}`, html: esc(project.
 
 const projectsSidebar = (projects) => {
   const groups = GROUPS.map(({ key, title }) => ({ title, items: projects.filter((p) => p.group === key).map(projectItem) }))
-  const news = { title: 'News', items: [{ href: '#releases', html: 'Latest releases' }] }
+  const news = { title: 'News', items: [{ href: '/releases/', html: 'Release highlights' }] }
   return sidebar({ title: 'Projects', href: '/projects/', label: 'Projects', current: true, groups: [...groups.filter(({ items }) => items.length > 0), news] })
 }
 
@@ -235,4 +224,4 @@ const renderProjects = (model) =>
     sidebar: projectsSidebar(model.projects),
   })
 
-module.exports = { renderPage, renderProjects, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL }
+module.exports = { RELEASES_FEED, renderPage, renderProjects, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL }

@@ -48,7 +48,7 @@ const blogFeed = (feed, posts, lang) =>
 const releasesFeed = (releases) =>
   channel({
     title: 'ZirekHQ releases',
-    link: '/#releases',
+    link: '/releases/',
     self: '/releases.xml',
     description: 'New versions of ZirekHQ software.',
     lang: 'en',

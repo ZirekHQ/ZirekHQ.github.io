@@ -13,7 +13,7 @@ const project = (over = {}) => ({
   releases: [{ tag: 'v4.1.0', date: '2026-10-01T00:00:00Z', url: 'u' }], versions: ['next', '4.x'],
   language: 'Python', license: 'GPL-2.0', stars: 3, openIssues: 2, ...over,
 })
-const model = (projects, feed = []) => ({ projects, feed, layout })
+const model = (projects) => ({ projects, layout })
 const configured = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/projects.json'), 'utf8'))
   .map((p) => ({ releases: [], versions: [], ...p }))
 
@@ -50,12 +50,6 @@ test('omits the Releases link for a project without releases', () => {
   assert.doesNotMatch(renderProjects(model([project({ getUrl, getLabel: 'Releases', releases: [] })])), releasesLink)
   assert.match(renderProjects(model([project({ getUrl, getLabel: 'Releases' })])), releasesLink)
   assert.match(renderProjects(model([project({ getUrl, getLabel: 'Releases', releases: [], hasReleasePage: true })])), releasesLink)
-})
-
-test('each release is one link named after its project and version', () => {
-  const feed = [{ project: 'p', tag: '<v1.0.0>', date: '2026-10-06T00:00:00Z', url: 'https://example.test/r' }]
-  const html = renderProjects(model([project()], feed))
-  assert.match(html, /<li><a href="https:\/\/example\.test\/r">p &lt;v1\.0\.0&gt;<\/a> <time datetime="2026-10-06T00:00:00Z">2026-10-06<\/time><\/li>/)
 })
 
 test('the first button leads to Get started', () => {
@@ -130,23 +124,33 @@ test('docs links and the nav point at the site root, not a language prefix', () 
 })
 
 test('visits are counted by a pinned script, and the footer says so', () => {
-  const html = renderPage({ projects: [], feed: [], layout })
+  const html = renderPage(model([]))
   assert.match(html, /<script data-goatcounter="https:\/\/zirekhq\.goatcounter\.com\/count" async src="https:\/\/gc\.zgo\.at\/count\.v\d+\.js" crossorigin="anonymous" integrity="sha384-[^"]{64}">/)
   assert.match(html, /We count visits to this page without cookies/)
 })
 
-test('old landing-page links to projects and releases lead to the projects page', () => {
-  const script = /<script>(if\(.*?location\.replace.*?)<\/script>/.exec(renderPage(model(configured)))[1]
-  const visit = (hash) => {
+const visitor = (html) => {
+  const script = /<script>(if\(.*?location\.replace.*?)<\/script>/.exec(html)[1]
+  return (hash) => {
     let target
     const location = { hash, replace: (url) => { target = url } }
     new Function('location', script)(location)
     return target
   }
+}
+
+test('old landing-page links to projects and releases lead to their pages', () => {
+  const visit = visitor(renderPage(model(configured)))
   assert.equal(visit('#dengjen-nvda'), '/projects/#dengjen-nvda')
-  assert.equal(visit('#releases'), '/projects/#releases')
+  assert.equal(visit('#releases'), '/releases/')
   assert.equal(visit('#help-wanted'), undefined)
   assert.equal(visit(''), undefined)
+})
+
+test('old links to the releases on the projects page lead to the releases page', () => {
+  const visit = visitor(renderProjects(model(configured)))
+  assert.equal(visit('#releases'), '/releases/')
+  assert.equal(visit('#dengjen-nvda'), undefined)
 })
 
 test('the projects page has a sidebar with a link to every project, in groups', () => {
