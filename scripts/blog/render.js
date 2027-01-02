@@ -44,6 +44,26 @@ const blogPosting = (post) => ({
   publisher: ORGANIZATION,
 })
 
+const byLanguage = (posts) => Object.keys(LANGUAGES).map((lang) => [lang, posts.filter((p) => p.lang === lang)]).filter(([, group]) => group.length > 0)
+
+const navItem = (post, current) => {
+  const here = post.url === current
+  return `<li class="nav-item${here ? ' is-current-page' : ''}" data-depth="1"><a class="nav-link" href="${esc(post.url)}"${here ? ' aria-current="page"' : ''}>${post.titleHtml}</a></li>`
+}
+
+const navGroup = ([lang, group], current) =>
+  `<li class="nav-item is-active" data-depth="0" lang="${esc(lang)}"><span class="nav-text">${esc(LANGUAGES[lang])}</span><ul class="nav-list">${group.map((post) => navItem(post, current)).join('')}</ul></li>`
+
+/** The docs' sidebar, listing the posts. The theme script finds its parts by these class names and ids. */
+const sidebar = (posts, current) => `<div class="nav-container"><aside class="nav"><div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu"><nav class="nav-menu" aria-label="Blog posts">
+<div class="context" lang="en"><span class="title"><a class="nav-title-link" href="/blog/"${current === '/blog/' ? ' aria-current="page"' : ''}>Blog</a></span></div>
+<ul class="nav-list">${byLanguage(posts).map((group) => navGroup(group, current)).join('')}</ul>
+<div class="toggle-sm"><button id="nav-toggle-2" class="nav-toggle" aria-label="Toggle navigation" lang="en"></button></div></nav></div>
+<div class="nav-collapse"><button id="nav-collapse-toggle" aria-label="Collapse sidebar" lang="en"><span></span></button></div>
+</div><div class="nav-resize"></div></aside></div>
+<script>try{if(localStorage.getItem('sidebar')==='collapsed')document.body.classList.add('nav-sm')}catch(e){}</script>`
+
 const renderPost = (post, { posts, layout }) => {
   const text = TEXT[post.lang]
   const content = `<article class="doc post">
@@ -51,24 +71,26 @@ const renderPost = (post, { posts, layout }) => {
 ${post.html}
 <footer class="post-footer"><p><a href="${esc(post.discussion ?? DISCUSSIONS_URL)}">${esc(text.reply)}</a></p><p><a href="/blog/">${esc(text.all)}</a></p></footer></article>`
   const page = { title: `${post.title} · ZirekHQ`, description: post.description, path: post.url, feeds: feedsWithPosts(posts), type: 'article', alternates: alternates(post, posts), data: blogPosting(post) }
-  return renderShell({ page, content, layout, lang: post.lang })
+  return renderShell({ page, content, layout, lang: post.lang, sidebar: sidebar(posts, post.url) })
 }
 
-const listItem = (post) => `
-<li lang="${esc(post.lang)}"><h2><a href="${esc(post.url)}">${post.titleHtml}</a></h2>
-<p class="meta">${time(post)} · ${esc(LANGUAGES[post.lang])}${draftBadge(post)}</p><p>${esc(post.description)}</p></li>`
+const card = (post) => `
+<div class="card"><h3><a href="${esc(post.url)}">${post.titleHtml}</a></h3><p>${esc(post.description)}</p><p class="meta">${time(post)}${draftBadge(post)}</p></div>`
+
+const languageSection = ([lang, group]) =>
+  `<section lang="${esc(lang)}" aria-labelledby="posts-${esc(lang)}"><h2 id="posts-${esc(lang)}">${esc(LANGUAGES[lang])}</h2><div class="cards">${group.map(card).join('')}</div></section>`
 
 const feedItem = ({ href, title }) => `<li><a href="${esc(href)}">${esc(title)}</a></li>`
 
 const renderIndex = ({ posts, layout }) => {
   const feeds = feedsWithPosts(posts)
-  const content = `<article class="doc post" role="none"><h1 class="page">Blog</h1>
-${posts.length === 0 ? '<p>No posts yet.</p>' : `<ul class="feed">${posts.map(listItem).join('')}</ul>`}
+  const content = `<article class="doc blog" role="none"><h1 class="page">Blog</h1>
+${posts.length === 0 ? '<p>No posts yet.</p>' : byLanguage(posts).map(languageSection).join('')}
 <section id="subscribe" aria-labelledby="subscribe-title"><h2 id="subscribe-title">Subscribe</h2>
 <p>Add one of these RSS feeds to a feed reader to get new posts in full.</p>
 <ul class="links">${feeds.map(feedItem).join('')}</ul></section></article>`
   const page = { title: 'Blog · ZirekHQ', description: 'News and stories from ZirekHQ.', path: '/blog/', feeds }
-  return renderShell({ page, content, layout })
+  return renderShell({ page, content, layout, sidebar: sidebar(posts, '/blog/') })
 }
 
 module.exports = { renderPost, renderIndex }

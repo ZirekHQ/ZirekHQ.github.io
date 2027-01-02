@@ -105,10 +105,22 @@ test('named character references in a title become their characters', () => {
   assert.equal(p.title, 'Werger © — news')
 })
 
-test('the landing page names the blog feed and links Discussions', () => {
-  const html = renderPage({ projects: [], feed: [], layout, blogFeeds: [FEEDS.all] })
+test('the landing page names the blog feed and shows the newest post in each language', () => {
+  const posts = [post(), post('', 'first-post.ku.adoc'), post('', 'older.en.adoc')]
+  const html = renderPage({ projects: [], feed: [], layout, blogFeeds: [FEEDS.all], posts })
   assert.match(html, /type="application\/rss\+xml" title="ZirekHQ blog" href="\/blog\/feed\.xml"/)
-  assert.match(html, />Ask a question or report a word</)
+  assert.match(html, /<p class="news">.*\/blog\/en\/first-post\/.*\/blog\/ku\/first-post\/" lang="ku"/)
+  assert.doesNotMatch(html, /\/older\//)
+  const marked = parsePost('a.en.adoc', source().replace("It's a <test> & more", 'With [.lang-ku]#Werger#'))
+  assert.match(renderPage({ projects: [], feed: [], layout, posts: [marked] }), /<p class="news">.*With <span lang="ku"/)
+})
+
+test('the sidebar lists the posts by language and marks the current one', () => {
+  const posts = [post(), post('', 'first-post.ku.adoc')]
+  const html = renderPost(posts[1], model(posts))
+  assert.match(html, /<li class="nav-item is-active" data-depth="0" lang="ku"><span class="nav-text">Kurmancî/)
+  assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1)
+  assert.match(html, /is-current-page" data-depth="1"><a class="nav-link" href="\/blog\/ku\/first-post\/" aria-current="page"/)
 })
 
 test('the blog page is there before the first post', () => {
@@ -136,7 +148,7 @@ test('attributes and links are escaped exactly once', () => {
 test('the English header and footer are marked as English on a Kurmanji page', () => {
   const html = renderPost(post('', 'first-post.ku.adoc'), model([]))
   assert.match(html, /<header lang="en" class="header">/)
-  assert.match(html, /<footer lang="en" class="footer flex">/)
+  assert.match(html, /<footer lang="en" class="footer">/)
   assert.match(html, /href="#main" lang="en"/)
 })
 

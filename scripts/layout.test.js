@@ -25,10 +25,30 @@ test('a docs page without one of the parts stops the build', () => {
 
 test('the shared header links every part of the site', () => {
   const header = partial('header-content')
-  for (const target of ['/#projects', '/home/', '/blog/', '/#releases', '/#help-wanted', '/#support']) {
+  for (const target of ['/projects/', '/projects/#releases', '/home/get-started.html', '/home/why.html', '/blog/', '/home/contribute.html']) {
     assert.ok(header.includes(`href="{{{siteRootPath}}}${target}"`), target)
   }
   assert.doesNotMatch(header, /href="#"/)
+})
+
+test('every documented project has a logo in the menu', () => {
+  const componentLogo = require('../supplemental-ui/helpers/component_logo')
+  const projects = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/projects.json'), 'utf8'))
+  for (const { docsComponent } of projects.filter((p) => p.docsComponent)) {
+    const logo = componentLogo(docsComponent)
+    assert.ok(logo && fs.existsSync(path.join(__dirname, '../supplemental-ui/img', logo)), docsComponent)
+  }
+})
+
+test('the menu groups projects as the projects page does', () => {
+  const projectGroup = require('../supplemental-ui/helpers/project_group')
+  const projects = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/projects.json'), 'utf8'))
+  for (const { docsComponent, group } of projects.filter((p) => p.docsComponent)) assert.equal(projectGroup(docsComponent), group, docsComponent)
+  assert.equal(projectGroup('home'), undefined)
+})
+
+test('the shared footer has a place for the visit-counter note', () => {
+  assert.match(partial('footer-content'), /<\/div>\s*<\/footer>/)
 })
 
 test('docs pages have a skip link and its target', () => {

@@ -39,17 +39,87 @@ html.dark-theme {
   top: 1rem;
 }
 
-/* The menu has more links than the bundle's, so it needs less space between them on small laptops. */
-@media screen and (min-width: 1024px) and (max-width: 1279.5px) {
-  .navbar-end > .navbar-item:not(.has-dropdown) {
-    padding: 0 0.4rem;
-  }
+.navbar-heading {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem 0.25rem;
+  border-top: 1px solid #5b7894;
+  color: #cfe3f7;
+  font-size: 0.8rem;
+}
 
-  .navbar-end > .has-dropdown > .navbar-link {
-    padding-left: 0.4rem;
-  }
+footer.footer {
+  padding: 2.5rem 1.5rem 1.5rem;
+}
 
-  #search-input {
-    width: 7.5rem;
+.footer-columns,
+.footer-legal {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem;
+}
+
+.footer .footer-title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.footer-columns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-columns li {
+  margin: 0.35rem 0;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--panel-border-color);
+}
+
+.footer-legal a {
+  text-decoration: underline;
+}
+
+/* Plain links in the menu look like the ones that open a list. */
+.navbar-end > a.navbar-item {
+  font-family: var(--font-family-special);
+  font-size: 15.2px;
+  font-weight: 700;
+}
+
+/* Menu titles that open a list are buttons, not links. */
+button.navbar-link {
+  margin: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+@media screen and (max-width: 1023.5px) {
+  button.navbar-link {
+    width: 100%;
+    color: #fff;
+    font-weight: 700;
   }
+}
+
+/* Show an open list at once: the bundle fades it in, and a quick Tab press would skip it. */
+.navbar-item.is-hoverable:focus-within .navbar-dropdown {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  animation: none;
 }

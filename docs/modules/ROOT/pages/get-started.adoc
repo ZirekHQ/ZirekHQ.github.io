@@ -1,0 +1,40 @@
+= Get started
+:description: Hear Kurmanji on your computer: try the voice in your browser, then install it in NVDA on Windows, step by step.
+
+Hear the Kurmanji voice in your browser first, then add it to your screen reader.
+
+[#browser]
+== Try it now, without installing anything
+
+Open the https://huggingface.co/spaces/rojanu/kurdish-tts[Kurmanji voice demo], type a sentence and press [.lang-ku]#*Dengê çêbike*# / *Generate*.
+
+[#nvda]
+== Install it in NVDA, on Windows
+
+You need NVDA 2026.1 or later, and the internet while you download. After that the voice works offline.
+
+. In NVDA, open the NVDA menu with kbd:[NVDA+N], then choose *Tools* and *Add-on Store*.
+. In the list of available add-ons, find *Dengjen Neural Voices* and install it.
+. Restart NVDA when it asks you to.
+. Dengjen now offers to download a voice. Accept, and the voice manager opens. You can also open it later from the NVDA menu: *Dengjen voice manager...*
+. On the *Download* tab, choose *Kurmanji Kurdish (Turkey)* in the *Language* list, then the voice `berfin_renas`. *Preview* plays a short sample.
+. Press *Download standard variant* and wait for it to finish.
+. Press kbd:[NVDA+Ctrl+S] and choose *Dengjen Neural Voices* as your synthesizer. If the voice is missing from NVDA's list, restart NVDA.
+
+To change between [.lang-ku]#Berfin# and [.lang-ku]#Renas#, open NVDA's speech settings with kbd:[NVDA+Ctrl+V] and use *Speaker*. To hear faster speech, turn on *Rate boost* there.
+
+The same steps work for other languages: choose yours in the *Language* list.
+
+[#problems]
+== If something goes wrong
+
+Dengjen isn't in the synthesizer list:: Install at least one voice, then restart NVDA. If it is still missing, install the https://aka.ms/vs/17/release/vc_redist.x64.exe[Microsoft Visual C++ Redistributable] and restart NVDA again.
+The speech is slow to start:: Choose a voice with `low` or `medium` quality.
+A word sounds wrong:: xref:contribute.adoc[Tell us which one], with the exact text and how it should sound.
+
+xref:dengjen-nvda::troubleshooting.adoc[Troubleshooting] covers more problems.
+
+[#other]
+== Not using NVDA?
+
+xref:platforms.adoc[What works where] shows the state of JAWS, Narrator, Linux, Mac, Android and iPhone.

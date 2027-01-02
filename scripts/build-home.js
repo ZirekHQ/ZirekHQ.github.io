@@ -4,9 +4,9 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { loadProjects } = require('./home/data')
 const { documentedVersions } = require('./home/versions')
-const { renderPage } = require('./home/render')
+const { renderPage, renderProjects } = require('./home/render')
 const { releasesFeed } = require('./blog/feeds')
-const { FEEDS } = require('./blog/posts')
+const { FEEDS, loadPosts, includeDrafts, POSTS_DIR } = require('./blog/posts')
 const { readLayout } = require('./layout')
 
 const ROOT = path.resolve(__dirname, '..')
@@ -33,9 +33,11 @@ const main = async () => {
   const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
   const { projects, source, reason } = await loadProjects({ config, fetchFn: globalThis.fetch, token, readSnapshot, writeSnapshot })
   if (reason) console.warn(`landing page: using snapshot (${reason})`)
-  const model = { projects: projects.map(withPageData), feed: feedOf(projects), layout: readLayout(OUT), blogFeeds: [FEEDS.all] }
+  const model = { projects: projects.map(withPageData), feed: feedOf(projects), layout: readLayout(OUT), blogFeeds: [FEEDS.all], posts: loadPosts(POSTS_DIR, { drafts: includeDrafts() }) }
   fs.cpSync(path.join(ROOT, 'home'), OUT, { recursive: true })
   fs.writeFileSync(path.join(OUT, 'index.html'), renderPage(model))
+  fs.mkdirSync(path.join(OUT, 'projects'), { recursive: true })
+  fs.writeFileSync(path.join(OUT, 'projects/index.html'), renderProjects(model))
   fs.writeFileSync(path.join(OUT, 'releases.xml'), releasesFeed(model.feed))
   console.log(`landing page built from ${source} data`)
 }

@@ -6,6 +6,8 @@ const LOGOS = {
   'dengjen':'dengjen-logo.png',
   'dengjen-tashkeel': 'dengjen-tashkeel-logo.png',
   'dengjen-werger': 'dengjen-werger-logo.png',
+  'edeng': 'edeng-logo.png',
+  'espeak-ng-oxide': 'espeak-ng-oxide-logo.png',
   'piper-rs': 'dengjen-piper-rs-logo.png',
   'voice-models': 'voice-models-logo.png',
 }

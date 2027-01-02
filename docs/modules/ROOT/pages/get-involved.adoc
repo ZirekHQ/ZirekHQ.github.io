@@ -8,7 +8,7 @@ xref:contribute.adoc[Contribute] is the short version of this page, in Kurmanji 
 
 == How the project fits together
 
-The add-ons run on the dengjen speech engine, which runs the voice models. Every project is listed under https://zirekhq.github.io/#projects[Projects] on the home page, with links to its releases, source and issues, and to its docs where it has them. xref:architecture.adoc[Architecture] shows how the pieces connect.
+The add-ons run on the dengjen speech engine, which runs the voice models. Every project is listed under https://zirekhq.github.io/projects/[Projects], with links to its releases, source and issues, and to its docs where it has them. xref:architecture.adoc[Architecture] shows how the pieces connect.
 
 Kurmanji pronunciation rules and word lists live in https://github.com/ZirekHQ/eDeng[eDeng], the library that turns text into phonemes.
 

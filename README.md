@@ -41,15 +41,15 @@ If this repository saves you time and effort, please consider supporting it!
 
 ## Page template
 
-Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
+Every page has the same header, menu, search, footer and dark-mode switch. They come from the docs UI bundle, with the site's own links in `supplemental-ui/partials/`. The menus are in `header-content.hbs` and the footer columns in `footer-content.hbs`; a new project also needs its logo in `supplemental-ui/helpers/component_logo.js` and, unless it is a speech synthesis project, its group in `project_group.js`. The landing page and the blog copy the header and footer from the built `404.html` (`scripts/layout.js`), so build the docs before `build:home` or `build:blog`, and change a menu link only in `supplemental-ui/partials/header-content.hbs`.
 
 ## Landing page
 
-`npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
+`npm run build` also writes the landing page at `/`. `scripts/build-home.js` reads `data/projects.json`, fetches repository and release data from GitHub (set `GH_TOKEN` to avoid rate limits), and falls back to `data/snapshot.json` when GitHub is unreachable. The projects and releases are on `/projects/`, written by the same script; old links such as `/#dengjen` are sent there. Each build with live data rewrites the snapshot; commit it when it changes. The docs sit at the site root (`/home/`, `/<component>/<version>/`). `scripts/redirects.js` writes a small redirect page under `/en/` for every docs page, so links from before the move keep working; delete it once they have settled.
 
 ## Blog
 
-Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.adoc`. A translation has the same slug, and the two pages link to each other. The page address is `/blog/<lang>/<slug>/`.
+Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.adoc`. A translation has the same slug, and the two pages link to each other. The page address is `/blog/<lang>/<slug>/`. Posts appear on the blog page and in its sidebar by language, and the newest one is linked from the landing page.
 
 ```
 = Title
@@ -66,6 +66,8 @@ Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.ado
 - To preview drafts, run `BLOG_DRAFTS=1 npm run build:home`, `BLOG_DRAFTS=1 npm run build:blog` and `npm run serve`.
 
 The build writes RSS feeds with the full text of each post: `/blog/feed.xml` for all posts, and `/blog/en/feed.xml` and `/blog/ku/feed.xml` for one language. `/releases.xml` lists new releases.
+
+Search covers the docs and the published posts. `extensions/blog-search.js` adds the posts to the index, and keeps accented letters, so `kurmancî` and `kurmanci` both find a Kurmanji post.
 
 ## Visit counter
 

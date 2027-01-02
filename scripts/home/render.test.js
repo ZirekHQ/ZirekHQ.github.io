@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { renderPage } = require('./render')
+const { renderPage, renderProjects } = require('./render')
 const { layout } = require('../layout.fixture')
 
 const project = (over = {}) => ({
@@ -18,77 +18,85 @@ const configured = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/p
   .map((p) => ({ releases: [], versions: [], ...p }))
 
 test('groups projects under their headings and omits empty groups', () => {
-  const html = renderPage(model([project()]))
-  assert.match(html, /<h3>Screen readers<\/h3>/)
-  assert.doesNotMatch(html, /<h3>Translation<\/h3>/)
+  const html = renderProjects(model([project()]))
+  assert.match(html, /<h2 id="screen-readers-title">Screen readers<\/h2>/)
+  assert.doesNotMatch(html, /Translation<\/h2>/)
 })
 
 test('a card carries the slug as its anchor and links the latest stable docs version', () => {
-  const html = renderPage(model([project()]))
+  const html = renderProjects(model([project()]))
   assert.match(html, /<article class="card" id="dengjen-nvda">/)
   assert.match(html, /href="\/dengjen-nvda\/4\.x\/">Documentation</)
 })
 
 test('an archived project is labelled and an active one is not', () => {
-  assert.match(renderPage(model([project({ archived: true })])), /<span class="badge archived">Archived<\/span>/)
-  assert.doesNotMatch(renderPage(model([project()])), /Archived/)
+  assert.match(renderProjects(model([project({ archived: true })])), /<span class="badge archived">Archived<\/span>/)
+  assert.doesNotMatch(renderProjects(model([project()])), /Archived/)
 })
 
 test('only unreleased docs fall back to next', () => {
-  const html = renderPage(model([project({ versions: ['next'] })]))
+  const html = renderProjects(model([project({ versions: ['next'] })]))
   assert.match(html, /href="\/dengjen-nvda\/next\/">Documentation</)
 })
 
 test('no Documentation link without a docs component or without built versions', () => {
-  assert.doesNotMatch(renderPage(model([project({ docsComponent: undefined })])), />Documentation</)
-  assert.doesNotMatch(renderPage(model([project({ versions: [] })])), />Documentation</)
+  assert.doesNotMatch(renderProjects(model([project({ docsComponent: undefined })])), />Documentation</)
+  assert.doesNotMatch(renderProjects(model([project({ versions: [] })])), />Documentation</)
 })
 
 test('omits the Releases link for a project without releases', () => {
   const getUrl = 'https://github.com/ZirekHQ/dengjen-nvda/releases'
   const releasesLink = /dengjen-nvda\/releases">Releases</
-  assert.doesNotMatch(renderPage(model([project({ getUrl, getLabel: 'Releases', releases: [] })])), releasesLink)
-  assert.match(renderPage(model([project({ getUrl, getLabel: 'Releases' })])), releasesLink)
-  assert.match(renderPage(model([project({ getUrl, getLabel: 'Releases', releases: [], hasReleasePage: true })])), releasesLink)
+  assert.doesNotMatch(renderProjects(model([project({ getUrl, getLabel: 'Releases', releases: [] })])), releasesLink)
+  assert.match(renderProjects(model([project({ getUrl, getLabel: 'Releases' })])), releasesLink)
+  assert.match(renderProjects(model([project({ getUrl, getLabel: 'Releases', releases: [], hasReleasePage: true })])), releasesLink)
 })
 
 test('each release is one link named after its project and version', () => {
   const feed = [{ project: 'p', tag: '<v1.0.0>', date: '2026-10-06T00:00:00Z', url: 'https://example.test/r' }]
-  const html = renderPage(model([project()], feed))
+  const html = renderProjects(model([project()], feed))
   assert.match(html, /<li><a href="https:\/\/example\.test\/r">p &lt;v1\.0\.0&gt;<\/a> <time datetime="2026-10-06T00:00:00Z">2026-10-06<\/time><\/li>/)
 })
 
-test('the first button leads to the voices', () => {
-  assert.match(renderPage(model([project()])), /<p class="actions"><a class="button" href="\/home\/voices\.html">Hear the voices<\/a>/)
+test('the first button leads to Get started', () => {
+  assert.match(renderPage(model([project()])), /<p class="actions"><a class="button" href="\/home\/get-started\.html">Get started<\/a>/)
 })
 
 test('has a skip link, one main landmark and exactly one h1', () => {
-  const html = renderPage(model([project()]))
-  assert.match(html, /<a class="skip-link" href="#main">/)
-  assert.match(html, /<main id="main"/)
-  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1)
+  for (const render of [renderPage, renderProjects]) {
+    const html = render(model([project()]))
+    assert.match(html, /<a class="skip-link" href="#main">/)
+    assert.match(html, /<main id="main"/)
+    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1)
+  }
 })
 
 test('heading levels never skip a level', () => {
-  const html = renderPage(model(configured))
-  const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]))
-  assert.equal(levels[0], 1)
-  levels.slice(1).forEach((level, i) => assert.ok(level <= levels[i] + 1, `h${level} after h${levels[i]}`))
+  for (const render of [renderPage, renderProjects]) {
+    const html = render(model(configured))
+    const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]))
+    assert.equal(levels[0], 1)
+    levels.slice(1).forEach((level, i) => assert.ok(level <= levels[i] + 1, `h${level} after h${levels[i]}`))
+  }
 })
 
 test('every in-page link has a matching id', () => {
-  const html = renderPage(model(configured))
-  const targets = [...html.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1])
-  assert.ok(targets.length > 0)
-  targets.forEach((id) => assert.ok(html.includes(`id="${id}"`), id))
+  for (const render of [renderPage, renderProjects]) {
+    const html = render(model(configured))
+    const targets = [...html.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1])
+    assert.ok(targets.length > 0)
+    targets.forEach((id) => assert.ok(html.includes(`id="${id}"`), id))
+  }
 })
 
 test('every image has an alt attribute', () => {
-  assert.doesNotMatch(renderPage(model(configured)), /<img(?![^>]*\balt=)/)
+  for (const render of [renderPage, renderProjects]) {
+    assert.doesNotMatch(render(model(configured)), /<img(?![^>]*\balt=)/)
+  }
 })
 
 test('renders the ten configured projects and never nvdaku', () => {
-  const html = renderPage(model(configured))
+  const html = renderProjects(model(configured))
   assert.equal(configured.length, 10)
   configured.forEach((p) => assert.ok(html.includes(`id="${p.slug}"`), p.slug))
   assert.doesNotMatch(html, /nvdaku/i)
@@ -101,23 +109,23 @@ test('sets the canonical URL and social image', () => {
 })
 
 test('omits the get link when it duplicates the Source link', () => {
-  const html = renderPage(model([project({ getUrl: 'https://github.com/ZirekHQ/dengjen-nvda', getLabel: 'Source' })]))
+  const html = renderProjects(model([project({ getUrl: 'https://github.com/ZirekHQ/dengjen-nvda', getLabel: 'Source' })]))
   assert.equal((html.match(/>Source</g) ?? []).length, 1)
 })
 
 test('never shows the raw NOASSERTION license', () => {
-  assert.doesNotMatch(renderPage(model([project({ license: 'NOASSERTION' })])), /NOASSERTION/)
+  assert.doesNotMatch(renderProjects(model([project({ license: 'NOASSERTION' })])), /NOASSERTION/)
 })
 
 test('card heading has no trailing space without a release badge', () => {
-  const html = renderPage(model([project({ slug: 'dengjen-tts-go', name: 'dengjen-tts-go', releases: [] })]))
-  assert.match(html, /<h4>dengjen-tts-go<\/h4>/)
+  const html = renderProjects(model([project({ slug: 'dengjen-tts-go', name: 'dengjen-tts-go', releases: [] })]))
+  assert.match(html, /<h3>dengjen-tts-go<\/h3>/)
 })
 
 test('docs links and the nav point at the site root, not a language prefix', () => {
   const html = renderPage(model(configured))
   assert.match(html, /<a href="\/home\/">Docs<\/a>/)
-  assert.match(html, /href="\/home\/">Read the docs</)
+  assert.match(html, /href="\/home\/why\.html">Why Zirek</)
   assert.doesNotMatch(html, /href="\/en\//)
 })
 
@@ -125,4 +133,18 @@ test('visits are counted by a pinned script, and the footer says so', () => {
   const html = renderPage({ projects: [], feed: [], layout })
   assert.match(html, /<script data-goatcounter="https:\/\/zirekhq\.goatcounter\.com\/count" async src="https:\/\/gc\.zgo\.at\/count\.v\d+\.js" crossorigin="anonymous" integrity="sha384-[^"]{64}">/)
   assert.match(html, /We count visits to this page without cookies/)
+})
+
+test('old landing-page links to projects and releases lead to the projects page', () => {
+  const script = /<script>(if\(.*?location\.replace.*?)<\/script>/.exec(renderPage(model(configured)))[1]
+  const visit = (hash) => {
+    let target
+    const location = { hash, replace: (url) => { target = url } }
+    new Function('location', script)(location)
+    return target
+  }
+  assert.equal(visit('#dengjen-nvda'), '/projects/#dengjen-nvda')
+  assert.equal(visit('#releases'), '/projects/#releases')
+  assert.equal(visit('#help-wanted'), undefined)
+  assert.equal(visit(''), undefined)
 })

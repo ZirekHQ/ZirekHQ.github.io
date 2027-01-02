@@ -12,12 +12,12 @@ const lastmod = (date) => (date ? `<lastmod>${esc(date)}</lastmod>` : '')
 
 const urlEntry = ({ url, date }) => `<url><loc>${esc(SITE + url)}</loc>${lastmod(date)}</url>`
 
-/** The landing page and the published blog. Antora writes the sitemaps of the docs. */
+/** The landing page, the projects page and the published blog. Antora writes the sitemaps of the docs. */
 const siteSitemap = (posts) => {
   const blog = posts.length === 0 ? [] : [{ url: '/blog/', date: posts[0].date }, ...posts]
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[{ url: '/' }, ...blog].map(urlEntry).join('\n')}
+${[{ url: '/' }, { url: '/projects/' }, ...blog].map(urlEntry).join('\n')}
 </urlset>
 `
 }

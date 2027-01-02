@@ -5,8 +5,7 @@ const esc = (text = '') => String(text).replace(/[&<>"']/g, (c) => ESCAPES[c])
 
 const SITE = 'https://zirekhq.github.io'
 const ORG = 'https://github.com/ZirekHQ'
-const ORG_BLOB = `${ORG}/.github/blob/main`
-const CONTRIBUTING_URL = `${ORG_BLOB}/CONTRIBUTING.md`
+const FUNDING = 'https://opencollective.com/zirek'
 const DESCRIPTION = 'Speech and screen-reader software for under-served languages.'
 const MISSION = "Software that reads and speaks the languages large vendors don't get around to."
 const LEAD = 'Two strands that meet: screen-reader support for under-served languages, and the local neural speech synthesis that makes a screen reader usable in the first place.'
@@ -52,7 +51,7 @@ const projectLinks = (project) =>
 const card = (project) => `
 <article class="card" id="${esc(project.slug)}">
   <img class="card-logo" src="/assets/${esc(project.logo)}" alt="" width="64" height="64">
-  <h4>${esc(project.name)}${versionBadge(project)}${archivedBadge(project)}</h4>
+  <h3>${esc(project.name)}${versionBadge(project)}${archivedBadge(project)}</h3>
   <p>${esc(project.tagline)}</p>
   <p class="meta">${metaLine(project)}</p>
   ${hasDocs(project) ? `<p class="versions">Documented versions: ${versionLinks(project)}</p>` : ''}
@@ -63,11 +62,10 @@ const groupSection = ([key, title], projects) => {
   const members = projects.filter((p) => p.group === key)
   return members.length === 0
     ? ''
-    : `<div class="group"><h3>${esc(title)}</h3><div class="cards">${members.map(card).join('')}</div></div>`
+    : `<section id="${key}" aria-labelledby="${key}-title"><h2 id="${key}-title">${esc(title)}</h2><div class="cards">${members.map(card).join('')}</div></section>`
 }
 
-const projectsSection = (projects) =>
-  `<section id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2>${GROUPS.map((g) => groupSection(g, projects)).join('')}</section>`
+const projectGroups = (projects) => GROUPS.map((group) => groupSection(group, projects)).join('')
 
 const releaseName = (item) => `${item.project} ${item.tag}`
 
@@ -84,41 +82,26 @@ const releasesSection = (feed) => `
 ${feedList(feed)}
 <p>${link(RELEASES_FEED.href, 'Subscribe to releases (RSS)')}</p></section>`
 
-const helpSection = () => `
-<section id="help-wanted" aria-labelledby="help-title"><h2 id="help-title">Help wanted</h2>
-<p>Many languages are badly served by assistive technology, Kurmanji among them, and most of the gap needs native speakers rather than programmers:</p>
-<ul><li><strong>Translators</strong> for the NVDA add-ons, through Crowdin.</li>
-<li><strong>Voice recordings</strong> for text-to-speech training.</li></ul>
-<p>Speakers of any language are welcome, Kurdish or not; the work started with Kurmanji, but it is not limited to it.</p>
-<p>On the synthesis side the shortage is different:</p>
-<ul><li><strong>Windows testers</strong> for dengjen-nvda, especially against current NVDA releases.</li>
-<li><strong>Co-maintainers.</strong> The add-on has one maintainer, which is one too few.</li></ul>
-<p>${link('/home/contribute.html', 'Contribute')} (in Kurmanji and English) shows where to start for each role, and ${link('/home/get-involved.html', 'Get involved')} has the details. Open an issue on the relevant repository, and read the ${link(CONTRIBUTING_URL, 'contribution guide')}. You do not need to write code to help.</p></section>`
-
-const supportSection = () => `
-<section id="support" aria-labelledby="support-title"><h2 id="support-title">Support the work</h2>
-<p>Contributions go through ${link('https://opencollective.com/zirek', 'Open Collective')}.</p></section>`
-
-const DISCUSSIONS = ['Ask a question or report a word', `${ORG}/ZirekHQ.github.io/discussions`]
-
-const COMMUNITY = [
-  DISCUSSIONS,
-  ['Contribute', `${ORG_BLOB}/CONTRIBUTING.md`],
-  ['Security policy', `${ORG_BLOB}/SECURITY.md`],
-  ['Code of conduct', `${ORG_BLOB}/CODE_OF_CONDUCT.md`],
-  ['Support', `${ORG_BLOB}/SUPPORT.md`],
+const HELP = [
+  { title: 'Lend your voice', text: 'New voices are trained on recordings of native speakers. The guide explains what to read and how to record it.', href: '/voice-models/next/record-your-voice.html', label: 'Record your voice' },
+  { title: 'Translate', text: 'Help translate the NVDA add-ons through Crowdin. You only need a browser and your language.', href: '/home/contribute.html', label: 'Where to start' },
+  { title: 'Test and maintain', text: 'dengjen-nvda needs Windows testers and co-maintainers. It has one maintainer, which is one too few.', href: '/home/get-involved.html', label: 'Get involved' },
+  { title: 'Support the work', text: 'Contributions go through Open Collective.', href: FUNDING, label: 'Support us on Open Collective', id: 'support' },
 ]
 
-const linkItem = ([title, url]) => `<li>${link(url, title)}</li>`
+const helpBox = ({ title, text, href, label, id }) =>
+  `<div class="help"${id ? ` id="${id}"` : ''}><h3>${esc(title)}</h3><p>${esc(text)}</p><p>${link(href, label)}</p></div>`
 
-const linkList = (links) => `<ul class="links">${links.map(linkItem).join('')}</ul>`
+const helpSection = () => `
+<section id="help-wanted" class="band" aria-labelledby="help-title"><h2 id="help-title">Help wanted</h2>
+<p>Most of what is missing needs native speakers, not programmers. The work started with Kurmanji, but speakers of any language are welcome.</p>
+<div class="helps">${HELP.map(helpBox).join('')}</div></section>`
 
-const communitySection = () =>
-  `<section id="community" aria-labelledby="community-title"><h2 id="community-title">Community</h2>${linkList(COMMUNITY)}</section>`
+const DISCUSSIONS_URL = `${ORG}/ZirekHQ.github.io/discussions`
 
 const feedLink = ({ title, href }) => `<link rel="alternate" type="application/rss+xml" title="${esc(title)}" href="${esc(href)}">`
 
-const ORGANIZATION = { '@type': 'Organization', name: 'ZirekHQ', alternateName: 'Zirek', url: `${SITE}/`, logo: `${SITE}/assets/zirek-avatar.png`, sameAs: [ORG, 'https://opencollective.com/zirek'] }
+const ORGANIZATION = { '@type': 'Organization', name: 'ZirekHQ', alternateName: 'Zirek', url: `${SITE}/`, logo: `${SITE}/assets/zirek-avatar.png`, sameAs: [ORG, FUNDING] }
 
 const HOME_PAGE = {
   title: 'ZirekHQ: speech and screen-reader software for under-served languages',
@@ -151,27 +134,86 @@ const COUNTER = 'https://zirekhq.goatcounter.com/count'
 // A pinned version with its hash: the browser refuses the script if the file ever changes.
 const counterScript = `<script data-goatcounter="${COUNTER}" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>`
 
-const COUNTER_NOTE = `<p class="smallest">We count visits to this page without cookies, using ${link('https://www.goatcounter.com/privacy', 'GoatCounter')}.</p>`
+const COUNTER_NOTE = `<p>We count visits to this page without cookies, using ${link('https://www.goatcounter.com/privacy', 'GoatCounter')}.</p>`
 
-const footer = (layout) => layout.footer.replace('</footer>', `${COUNTER_NOTE}</footer>`)
+const footer = (layout) => layout.footer.replace(/(<\/div>\s*<\/footer>)/, `${COUNTER_NOTE}$1`)
+
+// Sound-wave bars on both sides of the headline. Heights are in a 100-unit tall drawing.
+const WAVE = [18, 34, 58, 40, 76, 96, 64, 84, 48, 30, 52, 22]
+
+const wave = (side) => `<svg class="wave ${side}" viewBox="0 0 236 100" aria-hidden="true" focusable="false">${WAVE.map((h, i) => `<rect x="${i * 20}" y="${(100 - h) / 2}" width="10" height="${h}" rx="5"/>`).join('')}</svg>`
 
 const hero = () => `
-<section id="hero" aria-labelledby="hero-title"><h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
-<p class="actions"><a class="button" href="/home/voices.html">Hear the voices</a> <a class="button secondary" href="#projects">Browse projects</a> <a class="button secondary" href="/home/">Read the docs</a></p></section>`
+<section id="hero" class="band" aria-labelledby="hero-title">${wave('left')}${wave('right')}<h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
+<p class="actions"><a class="button" href="/home/get-started.html">Get started</a> <a class="button secondary" href="/home/why.html">Why Zirek</a></p></section>`
+
+const newsLink = ({ url, titleHtml, lang }) => `<a href="${esc(url)}" lang="${esc(lang)}">${titleHtml}</a>`
+
+// The newest post, in each language it was written in.
+const newsStrip = (posts = []) => {
+  const news = posts.filter((post) => post.slug === posts[0].slug)
+  return news.length === 0 ? '' : `<p class="news"><span class="badge">New post</span> ${news.map(newsLink).join(' · ')}</p>`
+}
+
+const TOPICS = [
+  { title: 'Kurmanji voices', text: 'Two speakers, Berfin and Renas. Type a sentence and hear it in your browser.', href: '/home/voices.html', logo: 'voice-models-logo.png' },
+  { title: 'Screen readers', text: 'Use the voices with NVDA on Windows, and see what is ready on other systems.', href: '/home/platforms.html', logo: 'dengjen-nvda-logo.png' },
+  { title: 'How words sound', text: 'Answer questions about your language, and we turn them into pronunciation rules.', href: '/edeng/next/volunteer.html', logo: 'edeng-logo.png' },
+  { title: 'Translation', text: 'One place to translate software into your language. We are still building it.', href: '/dengjen-werger/next/', logo: 'dengjen-werger-logo.png' },
+]
+
+const topic = ({ title, text, href, logo }) =>
+  `<div class="card topic"><img class="card-logo" src="/assets/${esc(logo)}" alt="" width="64" height="64"><h3><a href="${esc(href)}">${esc(title)}</a></h3><p>${esc(text)}</p></div>`
+
+const topicsSection = () =>
+  `<section id="topics" aria-labelledby="topics-title"><h2 id="topics-title">What we work on</h2><div class="cards topics">${TOPICS.map(topic).join('')}</div></section>`
+
+const sampleSection = () => `
+<section id="sample" aria-labelledby="sample-title"><div class="sample">
+<blockquote lang="ku"><p>Silav! Ez dikarim kurmancî bixwînim.</p></blockquote>
+<div><h2 id="sample-title">Type it, hear it</h2>
+<p>Write a sentence in Kurmanji, choose Berfin or Renas, and listen. It works in your browser, with nothing to install.</p>
+<p>${link('https://huggingface.co/spaces/rojanu/kurdish-tts', 'Open the voice demo')}</p></div></div></section>`
+
+const STEPS = [
+  { title: 'Text', text: 'Your screen reader sends the text on the screen.' },
+  { title: 'Sounds', text: 'Pronunciation rules work out how each word is said.', href: '/projects/#eDeng', project: 'eDeng' },
+  { title: 'Voice', text: 'A voice trained on recordings turns the sounds into speech.', href: '/projects/#voice-models', project: 'voice-models' },
+  { title: 'Speech', text: 'The engine plays it, on your own device.', href: '/projects/#dengjen', project: 'dengjen' },
+]
+
+const step = ({ title, text, href, project }) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p>${href ? `<p>${link(href, project)}</p>` : ''}</li>`
+
+const stepsSection = () => `
+<section id="how" aria-labelledby="how-title"><h2 id="how-title">How it fits together</h2><ol class="steps">${STEPS.map(step).join('')}</ol>
+<p class="more">${link('/projects/', 'See all projects')}</p></section>`
+
+// Project cards and releases used to be on the landing page, and other sites link to them there.
+const movedScript = (projects) => {
+  const moved = ['projects', 'releases', ...projects.map((project) => project.slug)]
+  return `<script>if(${scriptSafeJson(moved)}.includes(location.hash.slice(1)))location.replace('/projects/'+location.hash)</script>`
+}
 
 // The theme script looks for `article.doc`; role="none" keeps it from being read out as an article.
-const mainContent = ({ projects, feed }) =>
-  `<article class="doc landing" role="none">${hero()}${projectsSection(projects)}${releasesSection(feed)}${helpSection()}${supportSection()}${communitySection()}</article>`
+const mainContent = ({ projects, posts }) =>
+  `${movedScript(projects)}<article class="doc landing" role="none">${hero()}${newsStrip(posts)}${topicsSection()}${sampleSection()}${stepsSection()}${helpSection()}</article>`
+
+const projectsContent = ({ projects, feed }) =>
+  `<article class="doc projects" role="none"><h1 id="projects" class="page">Projects</h1><p>Everything we build, with its documentation, releases and source.</p>${projectGroups(projects)}${releasesSection(feed)}</article>`
 
 // The shared header and footer are in English on every page.
 const inEnglish = (html) => html.replace(/<(header|footer) class=/g, '<$1 lang="en" class=')
 
-const renderShell = ({ page, content, layout, lang = 'en' }) => {
+const TOOLBAR = '<div class="toolbar" role="navigation" aria-label="Sidebar" lang="en"><button id="nav-toggle-1" class="nav-toggle" aria-label="Toggle navigation"></button></div>'
+
+const mainElement = (content, toolbar = '') => `<main id="main" class="article" tabindex="-1">${toolbar}<div class="content">${content}</div></main>`
+
+const renderShell = ({ page, content, layout, sidebar, lang = 'en' }) => {
   const shared = lang === 'en' ? (html) => html : inEnglish
   return `<!doctype html>
 <html lang="${esc(lang)}">${head(page, layout)}
 <body class="site-page"><a class="skip-link" href="#main"${lang === 'en' ? '' : ' lang="en"'}>Skip to main content</a>${shared(layout.header)}
-<main id="main" class="article" tabindex="-1"><div class="content">${content}</div></main>${shared(footer(layout))}${counterScript}</body></html>`
+${sidebar ? `<div class="body">${sidebar}${mainElement(content, TOOLBAR)}</div>` : mainElement(content)}${shared(footer(layout))}${counterScript}</body></html>`
 }
 
 const renderPage = (model) =>
@@ -181,4 +223,11 @@ const renderPage = (model) =>
     layout: model.layout,
   })
 
-module.exports = { renderPage, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL: DISCUSSIONS[1] }
+const renderProjects = (model) =>
+  renderShell({
+    page: { title: 'Projects · ZirekHQ', description: 'The ZirekHQ projects: screen-reader add-ons, speech engine, pronunciation rules, voices and translation tools.', path: '/projects/', feeds: [RELEASES_FEED] },
+    content: projectsContent(model),
+    layout: model.layout,
+  })
+
+module.exports = { renderPage, renderProjects, renderShell, esc, SITE, ORGANIZATION, DISCUSSIONS_URL }
