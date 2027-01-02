@@ -1,0 +1,87 @@
+= Where we're heading
+:description: The plan for ZirekHQ: a voice for the whole device on every platform, pronunciation rules of our own, and tools that are useful by themselves.
+
+We want any device to be able to read and speak your language, whichever screen reader or app you use. This page says how we plan to get there. It has no dates, because one person does most of the work.
+
+[#system-voice]
+== From an NVDA add-on to a voice for the whole device
+
+Our work started as an add-on for one screen reader. The next step is a voice that you install once, on the device itself. Every screen reader and app on the device can then use it, and we don't need a separate add-on for each one.
+
+On Windows this voice already exists in an early form, and NVDA can use it. Once it is ready for everyday use, new features will go there, and the https://github.com/ZirekHQ/dengjen-nvda[NVDA add-on] will get only the fixes it needs to keep working.
+
+*If you use the add-on today, you don't need to do anything.* It is still the version we recommend for NVDA, and we will say here and on the link:/blog/[blog] when that changes.
+
+[cols="1,3",options="header"]
+|===
+|In this order |What comes next
+
+|Windows
+|Sign the installer, so that Windows stops warning about it, and test the voice with JAWS and on the lock screen.
+
+|Linux
+|Packages are out for testing with Orca. We fix what testers find.
+
+|Android
+|Publish the app, which TalkBack can use, on F-Droid and Google Play.
+
+|Mac
+|Sign the app and test it with VoiceOver on a real Mac.
+
+|iPhone and iPad
+|Comes after the Mac. The App Store also needs pronunciation rules under a licence it accepts.
+|===
+
+xref:platforms.adoc[What works where] shows what you can install today.
+
+[#on-their-own]
+== Three tools that are useful by themselves
+
+The voice is built from parts, and each part is meant to work without the others. You can use one in your own project, whatever language or screen reader you care about.
+
+[cols="1,3,2",options="header"]
+|===
+|Tool |What it does alone |How to use it
+
+|xref:dengjen::index.adoc[dengjen]
+|Turns text into speech with Piper, Kokoro and MeloTTS voices. It also recognizes Kurmanji speech.
+|From the command line, or from Rust, C, Python, Go or Java
+
+|xref:edeng::index.adoc[eDeng]
+|Works out how words are said, from rules that native speakers can read and edit. Early version: Kurmanji, English and Arabic.
+|As a Rust library, or in a web page
+
+|xref:espeak-ng-oxide::index.adoc[espeak-ng-oxide]
+|Does the work of eSpeak NG, which covers many languages, without any C code.
+|From the command line, or as a Rust library
+|===
+
+[#own-rules]
+== Pronunciation rules that speakers can change
+
+Many open source voices, ours included, rely on eSpeak NG to work out how words are said. It covers many languages, but it is hard for a native speaker to correct, and its licence keeps it out of Apple's App Store.
+
+We are replacing it step by step:
+
+. *espeak-ng-oxide is the bridge.* It takes the place of eSpeak NG inside dengjen, so languages that work today keep working.
+. *eDeng takes over one language at a time.* Kurmanji is first, followed by English, Spanish and Arabic.
+. *New voices come with it.* A voice has to learn the sounds that eDeng uses, so each language also needs recordings.
+
+A language moves only when its rules and its new voice are both ready.
+
+[#speaking]
+== Talking to your device
+
+dengjen can already turn recorded Kurmanji speech into text without the internet. We want to build dictation on top of it, so that you can write by speaking.
+
+[#volunteers]
+== A place for volunteers
+
+xref:dengjen-werger::index.adoc[Dengjen Werger] will bring together the work that needs speakers, not programmers: translating software, and checking how words sound. It is not open yet.
+
+[#help]
+== Help us get there
+
+What we need most is native speakers, voice recordings, and people to test on Windows, Linux, Android and Mac. xref:get-involved.adoc[Get involved] shows where to start.
+
+Every open task is on the https://github.com/orgs/ZirekHQ/projects/1[ZirekHQ roadmap]. If you think we are heading the wrong way, tell us in https://github.com/ZirekHQ/ZirekHQ.github.io/discussions[Discussions].

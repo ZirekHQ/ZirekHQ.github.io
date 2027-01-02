@@ -35,4 +35,4 @@ You can read the code, change it and share it. If we stop, someone else can carr
 * Only NVDA support is ready for everyday use.
 * Most projects have one maintainer.
 
-If you can help with any of these, xref:get-involved.adoc[get involved]. To hear it for yourself, xref:get-started.adoc[get started]. The story behind the project is link:/blog/en/teaching-computers-kurmanji/[on the blog].
+If you can help with any of these, xref:get-involved.adoc[get involved]. xref:vision.adoc[Where we're heading] is the plan. To hear it for yourself, xref:get-started.adoc[get started]. The story behind the project is link:/blog/en/teaching-computers-kurmanji/[on the blog].
