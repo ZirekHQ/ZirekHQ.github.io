@@ -67,6 +67,8 @@ Each post is one file in `blog/posts/`, named `<slug>.en.adoc` or `<slug>.ku.ado
 
 The build writes RSS feeds with the full text of each post: `/blog/feed.xml` for all posts, and `/blog/en/feed.xml` and `/blog/ku/feed.xml` for one language. `/releases.xml` lists new releases.
 
+Search covers the docs and the published posts. `extensions/blog-search.js` adds the posts to the index, and keeps accented letters, so `kurmancî` and `kurmanci` both find a Kurmanji post.
+
 ## Visit counter
 
 The landing page and the blog load [GoatCounter](https://www.goatcounter.com), which sets no cookies; the docs pages are not counted. `scripts/home/render.js` holds the endpoint and the pinned script with its integrity hash. Change the script version and the hash together.

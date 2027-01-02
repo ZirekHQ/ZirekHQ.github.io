@@ -148,7 +148,7 @@ const hero = () => `
 <section id="hero" class="band" aria-labelledby="hero-title">${wave('left')}${wave('right')}<h1 id="hero-title">${esc(MISSION)}</h1><p class="lead">${esc(LEAD)}</p>
 <p class="actions"><a class="button" href="/home/voices.html">Hear the voices</a> <a class="button secondary" href="/home/contribute.html">Help your language</a></p></section>`
 
-const newsLink = ({ url, title, lang }) => `<a href="${esc(url)}" lang="${esc(lang)}">${esc(title)}</a>`
+const newsLink = ({ url, titleHtml, lang }) => `<a href="${esc(url)}" lang="${esc(lang)}">${titleHtml}</a>`
 
 // The newest post, in each language it was written in.
 const newsStrip = (posts = []) => {

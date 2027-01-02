@@ -111,6 +111,8 @@ test('the landing page names the blog feed and shows the newest post in each lan
   assert.match(html, /type="application\/rss\+xml" title="ZirekHQ blog" href="\/blog\/feed\.xml"/)
   assert.match(html, /<p class="news">.*\/blog\/en\/first-post\/.*\/blog\/ku\/first-post\/" lang="ku"/)
   assert.doesNotMatch(html, /\/older\//)
+  const marked = parsePost('a.en.adoc', source().replace("It's a <test> & more", 'With [.lang-ku]#Werger#'))
+  assert.match(renderPage({ projects: [], feed: [], layout, posts: [marked] }), /<p class="news">.*With <span lang="ku"/)
 })
 
 test('the sidebar lists the posts by language and marks the current one', () => {

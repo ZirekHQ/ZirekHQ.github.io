@@ -115,6 +115,8 @@ antora:
     - require: ./extensions/doc-versions.js
       unversioned: [home]
     - require: '@antora/lunr-extension'
+    # Adds the blog posts to the index that the extension above writes.
+    - require: ./extensions/blog-search.js
 
 output:
   clean: true
